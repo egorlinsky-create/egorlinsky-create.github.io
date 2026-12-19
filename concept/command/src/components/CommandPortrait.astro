@@ -1,6 +1,6 @@
 ---
 import { withBase } from '@/lib/utils';
-const src = withBase('/images/home/portrait-engineer-poster.png');
+const src = withBase('/images/home/portrait-engineer-poster-720.webp');
 const fibers = Array.from({length:28},(_,i)=>i/28*Math.PI*2);
 const eyes = [
   {id:'left', cx:550, cy:525, path:'M 500 535 C 516 518 534 510 550 510 C 571 510 591 522 604 535 C 579 552 529 553 500 535 Z'},
@@ -10,7 +10,7 @@ const eyes = [
 <svg class="command-portrait" data-gaze-portrait viewBox="0 0 1312 1199" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="command-portrait-title" xmlns="http://www.w3.org/2000/svg">
  <title id="command-portrait-title">Евгений Горлинский в белой каске смотрит прямо на посетителя</title>
  <defs>
-  <image id="command-portrait-source" href={src} width="1312" height="1199" />
+  <image id="command-portrait-source" href={src} data-large={withBase('/images/home/portrait-engineer-poster-1312.webp')} width="1312" height="1199" />
   <linearGradient id="command-lens-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--command-eye-glint)" stop-opacity=".19"/><stop offset="0.55" stop-color="var(--command-eye-glint)" stop-opacity=".065"/><stop offset="1" stop-color="var(--command-eye-glint)" stop-opacity="0"/></linearGradient>
   <clipPath id="command-lens-left"><path d="M 442 508 Q 528 493 620 512 L 607 580 Q 592 607 455 598 Q 445 593 442 575 Z"/></clipPath>
   <clipPath id="command-lens-right"><path d="M 697 512 Q 776 493 872 506 L 859 582 Q 845 605 713 599 Z"/></clipPath>
@@ -50,6 +50,8 @@ function initGaze() {
  const portrait = document.querySelector<SVGSVGElement>('[data-gaze-portrait]');
  if (!portrait || portrait.dataset.ready) return;
  portrait.dataset.ready = 'true';
+ const image = portrait.querySelector('image');
+ if(image?.dataset.large && matchMedia('(min-width: 641px)').matches) image.setAttribute('href',image.dataset.large);
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
  const fine = matchMedia('(hover: hover) and (pointer: fine)');
  const eyes = Array.from(portrait.querySelectorAll<SVGGElement>('[data-eye]')).map(eye => ({
@@ -112,6 +114,8 @@ function initGaze() {
   });
   const rx=eyes.reduce((sum,eye)=>sum+eye.x,0)/eyes.length/14*3;
   const ry=eyes.reduce((sum,eye)=>sum+eye.y,0)/eyes.length/5;
+  portrait.style.rotate = 'y '+rx*.75+'deg';
+  portrait.style.translate = rx+'px '+ry+'px';
   reflections.forEach(reflection=>reflection.setAttribute('transform',`translate(${rx.toFixed(3)} ${ry.toFixed(3)})`));
   frame = moving ? requestAnimationFrame(draw) : 0;
   if (!moving) lastTime=0;
@@ -119,7 +123,7 @@ function initGaze() {
  function queue() { if (!frame) frame=requestAnimationFrame(draw); }
  function reset(immediate=false) {
   eyes.forEach(eye => {eye.tx=0; eye.ty=0; if(immediate){eye.x=0; eye.y=0;eye.iris.setAttribute('transform','translate(0 0)');}});
-  if(immediate){reflections.forEach(reflection=>reflection.setAttribute('transform','translate(0 0)'));cancelAnimationFrame(frame);frame=0;lastTime=0;} else queue();
+  if(immediate){portrait.style.rotate='none';portrait.style.translate='none';reflections.forEach(reflection=>reflection.setAttribute('transform','translate(0 0)'));cancelAnimationFrame(frame);frame=0;lastTime=0;} else queue();
  }
  function move(event:PointerEvent) {
   if (event.pointerType==='touch' || reduce.matches || !fine.matches || !visible) return;

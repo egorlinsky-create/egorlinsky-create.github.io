@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/site';
+import { withBase } from '@/lib/utils';
+---
+<Base title="Евгений Горлинский — резюме">
+  <main id="main" class="mx-auto max-w-3xl px-6 py-12 leading-relaxed">
+    <nav class="flex flex-wrap justify-between gap-4 print:hidden"><a href={withBase('/command')}>← Портфолио</a><button type="button" data-print-resume>Распечатать или сохранить PDF</button></nav>
+    <h1 class="mt-10 text-4xl font-semibold">{site.name}</h1>
+    <p class="mt-2 text-xl">Продуктовый дизайнер · {site.city}</p>
+    <p class="my-4"><a href={site.telegram}>{site.telegramHandle}</a> · <a href={site.linkedin}>LinkedIn</a> · <a href={site.github}>GitHub</a></p>
+    <p>С 2019 года работаю в продуктовом дизайне. Проектирую сервисы для бизнеса, провожу интервью и тесты, собираю интерактивные прототипы в коде.</p>
+    <h2>База Такси · с октября 2025</h2>
+    <p>Спроектировал приложение водителя и панель таксопарка. В «Трейд Такси» водители получают электронные путевые листы и подписывают договоры аренды кодом из SMS.</p>
+    <a href={withBase('/command/cases/taxi-epl')}>Как водитель выходит на линию ↗</a>
+    <h2>Нескучные финансы · с 2023</h2>
+    <p>Пришёл ведущим UI-дизайнером. Развиваю дизайн-систему ERP. Провёл около 20 сессий при проектировании встреч и задач. По результатам тестов команда заменила четыре поля встречи чек-листом.</p>
+    <a href={withBase('/command/cases/noboring-ds')}>Noboring DS ↗</a> · <a href={withBase('/command/cases/erp-meetings')}>Встречи и задачи ↗</a>
+    <h2>DDoS-Guard · 2019–2023</h2>
+    <p>Четыре года работал дизайнером в продуктовой команде.</p>
+    <h2>Инструменты</h2><p>Figma, Storybook, HTML, React, Claude Code, Codex</p>
+  </main>
+</Base>
+<style>h2{font-size:1.3rem;font-weight:600;margin:1.5rem 0 .4rem}a,button{text-decoration:underline;text-underline-offset:4px;cursor:pointer}@media print{main{padding:0;font-size:11pt}nav{display:none}}</style>
+<script>document.addEventListener('astro:page-load',()=>document.querySelector('[data-print-resume]')?.addEventListener('click',()=>window.print()));</script>

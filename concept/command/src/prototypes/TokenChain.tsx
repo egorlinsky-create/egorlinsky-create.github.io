@@ -64,7 +64,7 @@ export default function TokenChain() {
             </button>
           ))}
         </div>
-        <p className="text-[13px] text-muted">Режим есть только у семантики — компонентный токен не знает о теме</p>
+        <p className="text-[13px] text-muted">Переключите тему и проследите, как меняется цвет кнопки</p>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_200px]">
@@ -112,7 +112,7 @@ export default function TokenChain() {
             Вторичная
           </span>
           <p className="text-center text-[11px] leading-4" style={{ color: theme === 'light' ? '#64748b' : '#94a3b8' }}>
-            Подложка и текст вторичной кнопки — условные, остальное из библиотеки
+            Фон примера и текст вторичной кнопки я подобрал для демонстрации. Остальные значения взял из библиотеки.
           </p>
         </div>
       </div>

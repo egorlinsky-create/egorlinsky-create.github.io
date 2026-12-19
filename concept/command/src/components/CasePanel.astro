@@ -30,7 +30,7 @@ const home = withBase(command ? '/command' : '/');
     class="case-panel absolute inset-y-0 right-0 flex w-full max-w-[880px] flex-col bg-bg shadow-[-24px_0_64px_-24px_rgb(0_0_0/0.35)] sm:rounded-l-3xl"
   >
     {command && <aside class="command-case-rail no-print">
-      <a href={home} data-panel-close class="command-case-author"><img src={withBase('/images/home/portrait-engineer-poster.png')} width="56" height="56" alt=""/><span>Евгений<br/>Горлинский<small>Продуктовый дизайнер</small></span></a>
+      <a href={home} data-panel-close class="command-case-author"><img src={withBase('/images/home/portrait-engineer-poster-160.webp')} width="56" height="56" alt=""/><span>Евгений<br/>Горлинский<small>Продуктовый дизайнер</small></span></a>
       <div class="command-case-rail-label">Проекты <span>{projects.length}</span></div>
       <nav aria-label="Кейсы портфолио">{projects.map((project,index)=><a href={caseHref(project.id)} aria-current={project.id===entry.id ? 'page' : undefined}><span class="command-case-index">0{index+1}</span><span>{project.data.cardTitle}<small>{project.data.company}</small></span></a>)}</nav>
       <a class="command-case-all" href={home} data-panel-close>← Все проекты</a>
@@ -69,7 +69,7 @@ const home = withBase(command ? '/command' : '/');
         </div>
 
         </header>
-        <div class="prose-case mt-10">
+        <div class="prose-case mt-6">
           <slot />
         </div>
 
@@ -163,9 +163,19 @@ const home = withBase(command ? '/command' : '/');
         await navigator.clipboard.writeText(location.href);
         btn.textContent = 'Ссылка скопирована';
       } catch {
-        btn.textContent = 'Не удалось скопировать — возьмите ссылку из адресной строки';
+        btn.textContent = 'Не удалось скопировать ссылку. Скопируйте её из адресной строки.';
       }
       window.setTimeout(() => (btn.textContent = 'Скопировать ссылку'), 2400);
     });
+  });
+</script>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    if(location.hash.startsWith('#detail-')){
+      const target = document.getElementById(location.hash.slice(1));
+      target?.closest('details')?.setAttribute('open','');
+      requestAnimationFrame(()=>target?.nextElementSibling?.scrollIntoView({block:'center'}));
+    }
   });
 </script>

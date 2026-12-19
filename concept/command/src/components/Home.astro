@@ -30,29 +30,29 @@ const craftWide = hasFile('/images/home/craft-5-multiselect.jpg');
 // Принципы — выводы из кейсов, у каждого ссылка на доказательство
 const principles = [
   {
-    title: 'У состояния есть причина, ответственный и следующее действие',
-    text: 'Статус без объяснения оставляет человека ждать. В ЭПЛ водитель видит, что делать дальше, а сотрудник — на каком этапе обработка и почему она встала.',
+    title: 'Объясняю, что делать дальше',
+    text: 'Если путевой лист ещё не готов, водителю важно знать, ждать ли уведомления или обратиться в поддержку. Сотруднику парка нужно найти причину задержки.',
     proof: { slug: 'taxi-epl', label: 'ЭПЛ и договоры' },
   },
   {
-    title: 'Проверяю модель, а не расположение кнопок',
-    text: 'Тесты меняли постановку задачи: метки риска уступили отдельному реестру обращений, четыре поля встречи — чек-листу.',
+    title: 'Проверяю, подходит ли решение пользователям',
+    text: 'На тестах сотрудники искали, куда записать вопрос клиента. Метка риска этого не позволяла. Мы спроектировали отдельный реестр обращений.',
     proof: { slug: 'research-appeals', label: 'Входящие обращения' },
   },
   {
     title: 'Проверяю сценарий на работающем прототипе',
-    text: 'Прототипы собираю в коде на компонентах дизайн-системы: на тесте вводятся настоящие данные, а связки не ломаются.',
+    text: 'На тесте финдиректор сам создаёт задачу, ставит срок и находит её в списке. Я вижу, на каком шаге ему нужна помощь.',
     proof: { slug: 'noboring-ds', label: 'Noboring Design System' },
   },
 ];
 
 // Путь: вехи с кейсами-доказательствами
 const timeline = [
-  { year: '2019', place: 'DDoS-Guard', text: 'Первая роль дизайнера — четыре года в продукте.' },
-  { year: '2023', place: 'Нескучные финансы', text: 'Пришёл ведущим UI-дизайнером. С августа строю токенную архитектуру — из неё выросла Noboring Design System.', proof: { slug: 'noboring-ds', label: 'Кейс дизайн-системы' } },
-  { year: '2024', place: 'Нескучные финансы', text: 'Свои исследования и разделы: встречи и задачи — около 20 модерируемых сессий, 3 итерации, раздел в продакшене.', proof: { slug: 'erp-meetings', label: 'Кейс встреч и задач' } },
-  { year: '2025', place: 'База Такси', text: 'С октября — приложение водителя и админка: электронный путевой лист вместо ручной выписки, договор по SMS.', proof: { slug: 'taxi-epl', label: 'Кейс ЭПЛ' } },
-  { year: '2026', place: 'НФ и База Такси', text: 'Прототипы в агентах Claude и Codex: кабинеты оператора и таксопарка, кабинет клиента. 87% экземпляров в макетах ERP — из библиотеки.' },
+  { year: '2019', place: 'DDoS-Guard', text: 'Здесь я начал работать дизайнером и провёл четыре года в продуктовой команде.' },
+  { year: '2023', place: 'Нескучные финансы', text: 'Пришёл ведущим UI-дизайнером. В августе начал работу над токенами для будущей дизайн-системы Noboring DS.', proof: { slug: 'noboring-ds', label: 'Кейс дизайн-системы' } },
+  { year: '2024', place: 'Нескучные финансы', text: 'Провёл около 20 сессий за три раунда тестирования раздела «Встречи и задачи». Сейчас разделом пользуются финдиректора.', proof: { slug: 'erp-meetings', label: 'Кейс встреч и задач' } },
+  { year: '2025', place: 'База Такси', text: 'С октября проектирую приложение для водителей и панель для сотрудников таксопарка.', proof: { slug: 'taxi-epl', label: 'Кейс ЭПЛ' } },
+  { year: '2026', place: 'НФ и База Такси', text: 'С помощью Claude и Codex собрал прототипы трёх кабинетов для оператора платформы, таксопарка и клиента «Нескучных финансов».' },
 ];
 const casesTotal = cases.length;
 
@@ -92,11 +92,11 @@ const casesTotal = cases.length;
         <span class="inline-flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-st-green" aria-hidden="true"></span>Открыт к предложениям</span>
       </p>
       <h1 class="mt-6 max-w-4xl text-[clamp(2.1rem,3.7vw,3.1rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance">
-        Проектирую сложные B2B-системы — и собираю прототипы в AI-агентах
+        Проектирую сервисы для финдиректоров и таксопарков
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-muted text-pretty">
-        Связываю исследования, интерфейсы и код: разбираюсь в рабочих процессах, проектирую продуктовые сценарии и строю дизайн-системы,
-        которые помогают команде доводить решения до реализации.
+        Смотрю, как люди работают, и выясняю, где они теряют время.
+        Собираю прототипы в коде и проверяю их вместе с будущими пользователями.
       </p>
       <p class="mt-4 max-w-2xl text-lg text-muted text-pretty">
         В «Нескучных финансах» развиваю ERP и <strong class="font-semibold text-text">Noboring Design System</strong>. В Базе Такси проектирую
@@ -118,13 +118,13 @@ const casesTotal = cases.length;
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h2 class="text-3xl font-semibold tracking-tight">Избранные проекты</h2>
         <p class="max-w-md text-[15px] text-muted">
-          Сервис для двух ролей, процесс с исследованиями, системная платформа, исследование, которое поменяло задачу, и фича с измеренным эффектом.
+          В каждом кейсе показываю, какую задачу решала команда, за что отвечал я и что получилось.
         </p>
       </div>
       {
         cases.length === 0 ? (
           <p class="mt-10 rounded-[var(--radius-card)] border border-dashed border-line p-8 text-muted">
-            Кейсов пока нет. Добавь файл в src/content/cases — карточка появится здесь.
+            Кейсы пока недоступны. Напишите мне в Telegram, чтобы обсудить проекты.
           </p>
         ) : (
           <div class="case-grid mt-10">
@@ -207,7 +207,7 @@ const casesTotal = cases.length;
     <section id="process" class="scroll-mt-8 border-t border-line py-16 sm:py-20">
       <h2 class="text-3xl font-semibold tracking-tight">Как я проверяю решения в работающих прототипах</h2>
       <p class="mt-3 max-w-3xl text-[15px] text-muted text-pretty">
-        Прототипы собираю в агентах Claude и Codex на компонентах дизайн-системы: в них работает ввод данных и не ломаются связки, как в Figma-прототипах.
+        В Figma я заранее задавал переходы между экранами. Теперь с помощью Claude и Codex собираю прототипы, в которых участник сам решает, что ввести и в каком порядке действовать.
       </p>
       <div class="mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-line bg-surface">
         <table class="w-full min-w-[640px] text-left text-[15px] leading-snug">
@@ -215,7 +215,7 @@ const casesTotal = cases.length;
             <tr>
               <th class="w-1/4 p-4 font-semibold"></th>
               <th class="p-4 font-semibold">Раньше: прототип в Figma</th>
-              <th class="p-4 font-semibold text-accent">Сейчас: прототип в агенте</th>
+              <th class="p-4 font-semibold text-accent">Сейчас: прототип в коде</th>
             </tr>
           </thead>
           <tbody class="[&_td]:border-t [&_td]:border-line [&_td]:p-4 [&_td]:align-top">
@@ -227,19 +227,19 @@ const casesTotal = cases.length;
             </tr>
             <tr>
               <td class="font-medium">Качество наблюдений</td><td class="text-muted"
-                >В сложных прототипах ломались связки — часть затруднений создавал сам прототип</td
-              ><td>Затруднения про интерфейс, а не про сломанный переход</td>
+                >Участник мог застрять, если я не предусмотрел нужный переход</td
+              ><td>Вижу, где участник запутался и что он попробовал дальше</td>
             </tr>
             <tr>
               <td class="font-medium">Основа</td><td class="text-muted">Компоненты и связи Figma</td><td
-                >Дизайн-система с контрактом Figma ↔ React и инструкциями для агента</td
+                >Компоненты React, их свойства в Figma и инструкции для агента</td
               >
             </tr>
           </tbody>
         </table>
       </div>
       <p class="mt-6 max-w-3xl text-[15px] text-muted text-pretty">
-        Прототип в агенте — инструмент проверки и обсуждения: команда спорит о работающем интерфейсе, а не о картинках. <strong
+        До разработки команда может пройти весь путь пользователя и обсудить спорные шаги. <strong
           class="font-semibold text-text">Так уже собраны:</strong
         > в ERP — встречи и задачи, «Пульс бизнеса», дашборды и кабинет клиента; в Базе Такси — кабинет оператора и таксопарка.
       </p>
@@ -247,7 +247,7 @@ const casesTotal = cases.length;
         <div class="max-w-2xl">
           <p class="font-semibold">Открытые материалы</p>
           <p class="mt-1 text-[15px] text-muted text-pretty">
-            Этот сайт тоже собран в агентах. Исходники открыты: правила проекта для Claude Code и Codex, навыки для переноса кейса из Notion и Figma, автопубликация.
+            В репозитории сайта я выложил правила для Claude Code и Codex, инструкции по переносу кейсов из Notion и Figma и настройки публикации.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-2 text-sm">
@@ -270,7 +270,7 @@ const casesTotal = cases.length;
         />
         <div>
           <h2 class="text-3xl font-semibold tracking-tight">Мой путь</h2>
-          <p class="mt-1 text-[15px] text-muted">В дизайне с 2019 года. Вехи — со ссылками на кейсы</p>
+          <p class="mt-1 text-[15px] text-muted">Работаю дизайнером с 2019 года.</p>
         </div>
       </div>
       <ol class="relative mt-10 ml-4 border-l border-line pl-8 sm:ml-6">
@@ -292,7 +292,7 @@ const casesTotal = cases.length;
 
   <!-- Подвал: основная надпись чертежа (по мотивам ГОСТ 2.104) -->
   <footer class="no-print flex flex-col gap-6 border-t border-line py-10 lg:flex-row lg:items-end lg:justify-between">
-    <p class="max-w-xs text-sm text-muted">Сайт собран в агентах Claude Code и Codex на Astro. Данные в макетах демонстрационные.</p>
+    <p class="max-w-xs text-sm text-muted">Собрал сайт на Astro с помощью Claude Code и Codex. Данные в макетах демонстрационные.</p>
     <div class="stamp w-full max-w-3xl font-mono text-[12px] leading-tight" aria-label="Контакты">
       <div class="stamp-cell stamp-k">Разраб.</div>
       <div class="stamp-cell stamp-v">{site.name}</div>

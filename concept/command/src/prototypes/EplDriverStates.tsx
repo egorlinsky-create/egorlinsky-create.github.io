@@ -42,15 +42,15 @@ const RECOGNIZED = 84_390;
 const fmt = (n: number) => n.toLocaleString('ru-RU');
 
 function check(raw: string, firstRun: boolean, touched: boolean): { tone: Tone; lead?: string; text?: string; ok: boolean } {
-  const hint = { tone: 'info' as Tone, text: 'Фиксируется по закрытию рейса, если это ваш первый рейс введите текущий пробег' };
-  if (!raw) return touched ? { tone: 'error', text: 'Пробег не может быть пустым', ok: false } : { ...hint, ok: false };
+  const hint = { tone: 'info' as Tone, text: 'Укажите пробег, который видите на приборной панели.' };
+  if (!raw) return touched ? { tone: 'error', text: 'Введите пробег или добавьте фото.', ok: false } : { ...hint, ok: false };
   const km = Number(raw);
-  if (km === 0) return { tone: 'error', text: 'Значение не может быть нулем', ok: false };
+  if (km === 0) return { tone: 'error', text: 'Введите пробег в километрах. Значение должно быть больше нуля.', ok: false };
   if (firstRun) return { ...hint, ok: true };
   const d = km - PREV;
-  if (d < 0) return { tone: 'error', lead: `−${fmt(-d)} км`, text: 'Не может быть меньше текущего пробега', ok: false };
+  if (d < 0) return { tone: 'error', lead: `−${fmt(-d)} км`, text: 'Пробег меньше, чем в конце прошлой смены. Сверьте показание с приборной панелью.', ok: false };
   if (d === 0) return { tone: 'warn', text: 'Пробег не изменился с закрытия смены', ok: true };
-  if (d > MAX_DELTA) return { tone: 'error', lead: `+${fmt(d)} км`, text: 'Слишком большое значение. Проверьте введенную информацию', ok: false };
+  if (d > MAX_DELTA) return { tone: 'error', lead: `+${fmt(d)} км`, text: 'Пробег сильно вырос с прошлой смены. Проверьте, нет ли лишней цифры.', ok: false };
   return { tone: 'success', lead: `+${fmt(d)} км`, ok: true };
 }
 
@@ -93,7 +93,7 @@ export default function EplDriverStates() {
   });
 
   return (
-    <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:justify-center lg:gap-10">
+    <div className="fleet-demo">
       <div
         style={tt}
         className="relative h-[740px] w-full max-w-[360px] shrink-0 overflow-hidden rounded-[44px] border-[10px] border-[#1d1d1b] bg-[var(--tt-bg)] text-[var(--tt-text)] shadow-xl"
@@ -148,11 +148,20 @@ export default function EplDriverStates() {
 
       {/* Управление демо */}
       <div className="w-full max-w-[360px] text-[15px] lg:max-w-[280px]">
+        <section className="fleet-log" aria-live="polite">
+          <small>Таксопарк · Панель менеджера</small>
+          <h3>{epl === 'none' ? 'Ждём заявку' : epl === 'pending' ? 'Лист оформляется' : epl === 'active' ? 'Лист выпущен' : 'Ошибка выпуска'}</h3>
+          <p>{epl === 'none' ? 'Водитель ещё не отправил показания.' : 'Пробег при выезде: '+fmt(mileage)+' км'}</p>
+          <ol>{['Заявка получена', 'Проверка данных', 'Лист готов'].map((step,i) =>
+            <li key={step} data-done={epl==='active' || (i===0 && epl!=='none')}>{step}</li>)}</ol>
+          {epl==='error' && <p>Выпуск прервался. Проверьте заявку и свяжитесь с водителем.</p>}
+          {epl==='active' && <p>Водитель может показать QR-код инспектору.</p>}
+        </section>
         <p className="font-semibold">Что попробовать</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted">
-          <li>«Запросить ЭПЛ» → сфотографировать тахограф: пробег подставится сам.</li>
-          <li>Ввести пробег вручную: меньше {fmt(PREV)}, ноль, пусто или больше на {fmt(MAX_DELTA)}+ км.</li>
-          <li>«Далее» → дождаться выпуска и открыть QR-код.</li>
+          <li>Нажмите «Запросить ЭПЛ» и добавьте фото. Пробег появится в поле.</li>
+          <li>Проверьте, что произойдёт, если оставить поле пустым, ввести ноль или пробег меньше {fmt(PREV)} км.</li>
+          <li>Нажмите «Далее». Когда лист будет готов, откройте QR-код.</li>
         </ol>
 
         <div className="mt-5 grid gap-4">
@@ -251,7 +260,7 @@ function EplCard({ epl, onQr, onSupport }: { epl: Exclude<Epl, 'none'>; onQr: ()
         <div className="mt-3 flex items-start gap-3 rounded-xl bg-[var(--tt-fill)] p-3">
           <Spinner />
           <p className="text-[13px] leading-snug text-[var(--tt-text-2)]">
-            Лист оформляется. Пришлём уведомление, когда он станет активным — до этого выезжать нельзя.
+            Оформляем путевой лист. Дождитесь уведомления, прежде чем выходить на линию.
           </p>
         </div>
       )}

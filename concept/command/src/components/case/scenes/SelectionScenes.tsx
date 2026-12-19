@@ -48,24 +48,24 @@ export function FiltersBeforeAfter() {
       <div className="grid gap-4 rounded-2xl border border-line bg-surface-2 p-4 sm:grid-cols-2 sm:p-6">
         <div>
           <p className="mb-2 flex items-center gap-2 text-[13px] font-semibold">
-            <span className="rounded-full bg-st-gray-soft px-2 py-0.5 text-[11px] text-st-gray">v1</span> Вход в режим — фильтры сброшены
+            <span className="rounded-full bg-st-gray-soft px-2 py-0.5 text-[11px] text-st-gray">v1</span> Фильтры сбросились
           </p>
           <Frame>
             <div className="flex flex-wrap gap-1.5 border-b border-line p-3">
               <Chip gone>Производство</Chip>
               <Chip gone>Загрузка до 70%</Chip>
             </div>
-            <div className="border-y border-dashed border-st-amber bg-st-amber-soft px-3 py-1.5 text-[11px] text-st-amber">⚠ Фильтры сбросились при входе в режим</div>
+            <div className="border-y border-dashed border-st-amber bg-st-amber-soft px-3 py-1.5 text-[11px] text-st-amber">Снова показаны все заявки</div>
             <Row name="Анна Ким" />
             <Row name="Денис Петров" />
             <Row name="Ольга Лис" />
             <Row name="Роман Гусев" />
           </Frame>
-          <p className="mt-2 text-[12.5px] text-muted">Сотрудник отфильтровал заявки — и в режиме подборки начинал заново.</p>
+          <p className="mt-2 text-[12.5px] text-muted">Менеджеру приходилось искать кандидатов заново.</p>
         </div>
         <div>
           <p className="mb-2 flex items-center gap-2 text-[13px] font-semibold">
-            <span className="rounded-full bg-st-green-soft px-2 py-0.5 text-[11px] text-st-green">v2</span> Подборка продолжает работу
+            <span className="rounded-full bg-st-green-soft px-2 py-0.5 text-[11px] text-st-green">v2</span> Фильтры сохранились
           </p>
           <Frame>
             <div className="bg-accent px-3 py-1.5 text-[11px] text-on-accent">Режим подборки · ООО «Северный ветер»</div>
@@ -82,7 +82,7 @@ export function FiltersBeforeAfter() {
         </div>
       </div>
       <figcaption className="mt-3 text-[14px] leading-snug text-muted">
-        <strong className="font-semibold text-text">Главная правка версии 2.0.</strong> Реконструкция по макетам, данные демонстрационные
+        <strong className="font-semibold text-text">Два варианта поиска.</strong> Реконструкция по макетам, данные демонстрационные
       </figcaption>
     </figure>
   );

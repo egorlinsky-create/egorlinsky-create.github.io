@@ -1,4 +1,5 @@
 ---
+import Playground from '@/prototypes/Playground';
 import CommandSkills from '@/components/CommandSkills.astro';
 import CommandPortrait from '@/components/CommandPortrait.astro';
 import HeroBlueprint from '@/prototypes/HeroBlueprint';
@@ -10,17 +11,17 @@ const { selectedCase } = Astro.props;
 const cases = (await getCollection('cases', ({data}) => !data.draft)).sort((a,b)=>a.data.order-b.data.order);
 const names:Record<string,string> = {'taxi-epl':'База Такси','noboring-ds':'Noboring DS','erp-meetings':'Встречи и задачи','selection':'Подборка ФД','research-appeals':'Обращения'};
 const outcomes: Record<string,{task:string;result:string}> = {
- 'taxi-epl': {task:'Приложение водителя и админка: путевые листы, аренда и рабочие статусы',result:'ЭПЛ и договоры по SMS работают в Трейд Такси'},
+ 'taxi-epl': {task:'Как водителю получить путевой лист и подписать договор аренды',result:'В «Трейд Такси» водитель получает путевой лист в приложении и подписывает договор кодом из SMS'},
  'erp-meetings': {task:'Встречи, задачи и учёт работы финдиректоров в ERP',result:'Финдиректора ведут встречи и задачи в ERP, а итоги встречи записывают в чек-лист'},
- 'noboring-ds': {task:'Общая библиотека и правила поведения для финансовой ERP',result:'UX lead собирает интерфейсы из библиотеки; разделы проектируются параллельно'},
+ 'noboring-ds': {task:'Общая библиотека и правила поведения для финансовой ERP',result:'Дизайнеры могут одновременно работать над разными разделами ERP'},
  'research-appeals': {task:'Как сотрудники принимают и обрабатывают обращения клиентов',result:'По итогам тестов спроектировали реестр обращений'},
- 'selection': {task:'Как сотрудник собирает список финдиректоров под запрос клиента',result:'Клиенты принимают решение о договоре за два дня вместо месяца'},
+ 'selection': {task:'Как сотрудник собирает список финдиректоров под запрос клиента',result:'От заявки до решения клиента проходит два дня вместо месяца'},
 };
 ---
 <div class="command-page" data-selected-case={selectedCase}>
   <header class="command-header">
     <a class="command-logo" href={withBase('/command')} aria-label="Евгений Горлинский — на главную">ЕГ<span>Евгений Горлинский<br/><small>Продуктовый дизайнер</small></span></a>
-    <nav aria-label="Навигация"><a href={withBase('/command#projects')}>Работы</a><a href={withBase('/command#skills')}>Навыки</a><a href={site.telegram} target="_blank" rel="noopener">Связаться ↗</a></nav>
+    <nav aria-label="Навигация"><a href={withBase('/command#projects')}>Работы</a><a href={withBase('/command#try')}>Прототипы</a><a href={withBase('/command#skills')}>Навыки</a><a href={site.telegram} target="_blank" rel="noopener">Связаться ↗</a></nav>
   </header>
   <main id="main">
     <section class="command-hero" aria-labelledby="hero-title">
@@ -28,13 +29,13 @@ const outcomes: Record<string,{task:string;result:string}> = {
       <div class="command-copy">
         <p class="command-eyebrow"><span></span>Открыт к предложениям</p>
         <h1 id="hero-title"><span>Продуктовый</span><span>дизайнер</span></h1>
-        <p class="command-intro">ERP, рабочие инструменты и дизайн-системы. От исследования задачи до интерфейса и интерактивного прототипа.</p>
-        <a class="command-primary" href={withBase('/command#projects')}><span>Смотреть работы</span><span aria-hidden="true">↓</span></a>
+        <p class="command-intro">С 2019 года проектирую сервисы для бизнеса. Сейчас работаю над финансовой ERP и платформой для таксопарков.</p>
+        <div class="hero-links"><a class="command-primary" href={withBase('/command#projects')}><span>Смотреть работы</span><span aria-hidden="true">↓</span></a><a href={withBase('/command/resume')}>Резюме ↗</a><a href={site.telegram}>Telegram ↗</a></div>
         
       </div>
       <div class="command-person" data-person>
         <div class="command-disc" aria-hidden="true"><i></i><b></b></div>
-        {selectedCase ? <img class="command-portrait command-portrait-static" src={withBase('/images/home/portrait-engineer-poster.png')} alt="" width="1312" height="1199"/> : <CommandPortrait />}
+        {selectedCase ? <img class="command-portrait command-portrait-static" src={withBase('/images/home/portrait-engineer-poster-720.webp')} alt="" width="1312" height="1199"/> : <CommandPortrait />}
       </div>
 
     </section>
@@ -47,6 +48,22 @@ const outcomes: Record<string,{task:string;result:string}> = {
         </a>)}
       </nav>
     </section>
+    {!selectedCase && <section id="try" class="command-lab">
+      <h2>Попробуйте интерфейсы</h2>
+      <p>Проверяю решения до разработки. С помощью Claude Code и Codex собираю прототипы из компонентов продукта. На тесте участники сами вводят данные, ошибаются и пробуют снова.</p>
+      <Playground client:idle />
+      <small>Данные для примера. При смене прототипа изменения сбрасываются.</small>
+    </section>}
+    {!selectedCase && <section class="command-details">
+      <h2>Интерфейс крупно</h2>
+      <div>{[
+        ['noboring-ds','ds-chips-states','Как различать статусы в таблице'],
+        ['erp-meetings','nf-visibility','Какие задачи видит клиент'],
+        ['selection','sel-create-modal','Как сохранить условия поиска'],
+      ].map(([slug, image, title]) => <a href={withBase('/command/cases/'+slug+'#detail-'+image)}>
+        <img src={withBase('/images/'+slug+'/'+image+'.webp')} loading="lazy" alt={title}/>{title} ↗
+      </a>)}</div>
+    </section>}
     {!selectedCase && <CommandSkills />}
   </main>
   <footer class="command-footer"><span>Продуктовый UX/UI-дизайнер</span><a href={withBase('/')}>Обычная версия портфолио ↗</a><a href={site.telegram} target="_blank" rel="noopener">{site.telegramHandle}</a></footer>

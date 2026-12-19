@@ -106,11 +106,11 @@ export default function ObservationBoard() {
             </>
           ) : (
             <p className="text-muted">
-              {current.label} · {current.count} из {TOTAL}. Отдельные карточки этого типа в кейсе не публикую — они разобраны в отчёте.
+              {current.label} · {current.count} из {TOTAL}. Примеры этой группы есть только в полном отчёте.
             </p>
           )
         ) : (
-          <p className="text-muted">Выберите тип, чтобы увидеть его долю и примеры. Решения принимались по действиям участников, а не по баллам.</p>
+          <p className="text-muted">Выберите группу наблюдений, чтобы увидеть, сколько в ней карточек и какие примеры есть в отчёте.</p>
         )}
       </div>
     </div>

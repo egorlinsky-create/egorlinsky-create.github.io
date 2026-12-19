@@ -3,7 +3,7 @@ import './nf-table.css';
 
 /**
  * Прототип: режим подборки в панели распределения клиентов НФ, версия 2.0.
- * Сценарий и тексты — по макетам Figma «UI-2026 / Доработка Flow создания подборки».
+ * Сценарий и тексты по макетам Figma «UI-2026 / Доработка Flow создания подборки».
  * Колонки — из distributionPanelConfig, визуал — контракт TableFinance и токены prototype-kit.
  * Данные демонстрационные.
  */
@@ -12,11 +12,11 @@ type Vacation = { status: 'В процессе' | 'Запланирован'; ra
 type Partner = { id: number; ini: string; name: string; org: string; vacation: Vacation; rates: number; category: string; sphere: string };
 
 const PARTNERS: Partner[] = [
-  { id: 1, ini: 'ИА', name: 'Иванова Анна', org: 'КДВ ▸ Дивизион 2-1', vacation: { status: 'В процессе', range: 'С 10.06.2024 — по 24.06.2024' }, rates: 2, category: '1 Категория', sphere: 'Сельское хозяйство' },
-  { id: 2, ini: 'КК', name: 'Константинопольская Константина', org: 'КДВ ▸ Дивизион 2-2', vacation: { status: 'Запланирован', range: 'С 10.07.2024 — по 01.07.2024' }, rates: 0, category: '1 Категория', sphere: 'Сельское хозяйство' },
-  { id: 3, ini: 'АА', name: 'Аскарова Алина', org: 'Администратор секции учёта данных', vacation: { status: 'Запланирован', range: 'С 10.07.2024 — по 01.07.2024' }, rates: 3, category: '1 Категория', sphere: 'Сельское хозяйство' },
-  { id: 4, ini: 'ФК', name: 'Филипова Ксения', org: 'Администратор ▸ Дивизион 1-2', vacation: { status: 'Запланирован', range: 'С 10.07.2024 — по 01.07.2024' }, rates: 1, category: '2 Категория', sphere: 'Сельское хозяйство' },
-  { id: 5, ini: 'АА', name: 'Алексеев Андрей', org: 'Бизнес-коуч ▸ Администратор', vacation: { status: 'В процессе', range: 'С 17.06.2024 — по 01.07.2024' }, rates: 2, category: '1 Категория', sphere: 'Сельское хозяйство' },
+  { id: 1, ini: 'ИА', name: 'Иванова Анна', org: 'КДВ ▸ Дивизион 2-1', vacation: { status: 'В процессе', range: 'С 10.06.2024 по 24.06.2024' }, rates: 2, category: '1-я категория', sphere: 'Сельское хозяйство' },
+  { id: 2, ini: 'КК', name: 'Константинопольская Константина', org: 'КДВ ▸ Дивизион 2-2', vacation: { status: 'Запланирован', range: 'С 01.07.2024 по 10.07.2024' }, rates: 0, category: '1-я категория', sphere: 'Сельское хозяйство' },
+  { id: 3, ini: 'АА', name: 'Аскарова Алина', org: 'Администратор секции учёта данных', vacation: { status: 'Запланирован', range: 'С 01.07.2024 по 10.07.2024' }, rates: 3, category: '1-я категория', sphere: 'Сельское хозяйство' },
+  { id: 4, ini: 'ФК', name: 'Филипова Ксения', org: 'Администратор ▸ Дивизион 1-2', vacation: { status: 'Запланирован', range: 'С 01.07.2024 по 10.07.2024' }, rates: 1, category: '2-я категория', sphere: 'Сельское хозяйство' },
+  { id: 5, ini: 'АА', name: 'Алексеев Андрей', org: 'Бизнес-коуч ▸ Администратор', vacation: { status: 'В процессе', range: 'С 17.06.2024 по 01.07.2024' }, rates: 2, category: '1-я категория', sphere: 'Сельское хозяйство' },
 ];
 
 type Mode = 'normal' | 'create' | 'howto' | 'selecting' | 'done';
@@ -143,9 +143,9 @@ export default function SelectionPrototype() {
           <thead>
             <tr>
               <th className="nf-col-num">№</th>
-              <th style={{ minWidth: 240 }}>Партнер</th>
+              <th style={{ minWidth: 240 }}>Партнёр</th>
               <th style={{ minWidth: 210 }}>Ближайший отпуск</th>
-              <th style={{ minWidth: 150 }}>Факт. Итого Ставок</th>
+              <th style={{ minWidth: 150 }}>Всего ставок</th>
               <th style={{ minWidth: 120 }}>Категория</th>
               <th style={{ minWidth: 200 }}>Роль и место в структуре</th>
             </tr>
@@ -217,7 +217,7 @@ export default function SelectionPrototype() {
       {mode === 'create' && (
         <Modal title="Создать новую подборку" labelId={ids.create} onClose={() => setMode('normal')}>
           <p className="nf-desc" style={{ fontSize: 15, lineHeight: '22px', marginTop: 8 }}>
-            Текущие фильтры сохранятся. К ним автоматически добавится фильтр: статус заявки на клиента — «Открыто»
+            Мы сохраним ваши фильтры и покажем только заявки со статусом «Открыто».
           </p>
           <label className="nf-field" htmlFor={`${ids.create}-n`}>
             <span className="nf-label" style={{ fontSize: 14, color: 'var(--nf-text)' }}>
@@ -267,11 +267,11 @@ export default function SelectionPrototype() {
       {mode === 'howto' && (
         <Modal title="Как добавить ФД в подборку?" labelId={ids.howto} onClose={() => setMode('selecting')}>
           <p className="nf-desc" style={{ fontSize: 15, lineHeight: '22px', marginTop: 8 }}>
-            Нажмите на иконку «плюс» рядом с ФИО ФД для добавления в подборку
+            Нажмите «+» рядом с именем финдиректора, чтобы добавить его в подборку.
           </p>
           <label className="mt-5 flex cursor-pointer items-center gap-3" style={{ fontSize: 15 }}>
             <input type="checkbox" checked={dontShow} onChange={(e) => setDontShow(e.target.checked)} className="size-5 accent-[#1d23cd]" />
-            Больше не выводить это сообщение
+            Больше не показывать подсказку
           </label>
           <button
             type="button"
@@ -281,7 +281,7 @@ export default function SelectionPrototype() {
               setMode('selecting');
             }}
           >
-            Ок, понятно
+            Понятно
           </button>
         </Modal>
       )}
@@ -290,7 +290,7 @@ export default function SelectionPrototype() {
       {exitAsk && (
         <Modal title="Выйти из режима подборки?" labelId={ids.exit} onClose={() => setExitAsk(false)}>
           <p className="nf-desc" style={{ fontSize: 15, lineHeight: '22px', marginTop: 8 }}>
-            Все ФД, добавленные в подборку «{name}», будут из неё удалены. Подборка сохранится, но станет пустой.
+            Если выйти сейчас, в подборке «{name}» не останется кандидатов. Сама подборка сохранится.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-2">
             <button type="button" className="nf-btn nf-btn--secondary" onClick={() => setExitAsk(false)}>
@@ -338,14 +338,14 @@ export default function SelectionPrototype() {
                     <dd style={{ color: v ? 'var(--nf-text)' : 'var(--nf-faint)' }}>{v ?? 'Добавить'}</dd>
                   </div>
                 ))}
-                <p className="nf-desc col-span-2">Отрасль и компетенции подставлены из фильтров таблицы.</p>
+                <p className="nf-desc col-span-2">Отрасль и компетенции взяли из фильтров таблицы.</p>
               </dl>
             )}
             <div className="px-6 py-4">
               <p style={{ fontSize: 16, fontWeight: 500 }}>ФД в подборке</p>
               {picked.length === 0 ? (
                 <p className="nf-desc" style={{ fontSize: 14, lineHeight: '20px', marginTop: 8 }}>
-                  Пока пусто. Добавьте ФД через «+» в колонке № — кнопка «Создать» станет активной.
+                  Добавьте хотя бы одного кандидата. Для этого нажмите «+» рядом с его именем.
                 </p>
               ) : (
                 <ul className="mt-2">

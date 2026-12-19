@@ -313,7 +313,7 @@ function Drawer({
       {item.comments.length === 0 ? (
         <p className="py-6 text-center text-[13px] text-[#64748b]">
           <b className="block text-[14px] font-medium text-[#0f172a]">Список комментариев пуст</b>
-          Начните обсуждение ситуации, оставив комментарий
+          Здесь пока нет комментариев. Напишите первым.
         </p>
       ) : (
         item.comments.map((c, i) => (
@@ -393,7 +393,7 @@ function Drawer({
           {item.docs.map((d) =>
             d.state === 'error' ? (
               <span key={d.id} className="nfm-file nfm-file--error" role="alert">
-                Не удалось загрузить «{d.name}». Файл больше 20 МБ или пропала связь.
+                Не удалось загрузить «{d.name}». Проверьте соединение и повторите загрузку. Максимальный размер файла — 20 МБ.
                 <button type="button" className="nfm-link" onClick={() => upload(d.id)}>
                   Повторить
                 </button>
@@ -693,7 +693,7 @@ export default function MeetingsPrototype() {
               }}
               onKeyDown={(e) => e.key === 'Enter' && create()}
             />
-            {newErr && <span className="nf-desc nf-desc--error block">Введите название — по нему встречу или задачу найдут в списке</span>}
+            {newErr && <span className="nf-desc nf-desc--error block">Введите название, чтобы сохранить запись.</span>}
           </label>
           <label className="nf-field">
             <span className="nf-label">{newKind === 'meet' ? 'Дата встречи' : 'Дата выполнения'}</span>
@@ -727,7 +727,7 @@ export default function MeetingsPrototype() {
       {visible.length === 0 ? (
         <div className="nfm-empty">
           <p className="text-[16px] font-medium text-[#0f172a]">Ничего не нашли</p>
-          <p className="mt-1 text-[13px] text-[#64748b]">Измените запрос или сбросьте фильтры — записи никуда не делись.</p>
+          <p className="mt-1 text-[13px] text-[#64748b]">Измените запрос или сбросьте фильтры.</p>
           <button type="button" className="nf-btn nf-btn--secondary nf-btn--s mt-3" onClick={resetAll}>
             Сбросить фильтры и поиск
           </button>
