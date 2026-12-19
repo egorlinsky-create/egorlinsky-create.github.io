@@ -11,13 +11,13 @@ import { withBase } from '@/lib/utils';
 interface Props { selectedCase?: string; }
 const { selectedCase } = Astro.props;
 const cases = (await getCollection('cases', ({data}) => !data.draft)).sort((a,b)=>a.data.order-b.data.order);
-// Результат в карточке — проверяемый: что изменилось и чем подтверждено
+const names:Record<string,string> = {'taxi-epl':'База Такси','noboring-ds':'Noboring DS','erp-meetings':'Встречи и задачи','selection':'Подборка ФД','research-appeals':'Обращения'};
 const outcomes: Record<string,{task:string;result:string}> = {
- 'taxi-epl': {task:'Приложение водителя и админка таксопарка: путевые листы, аренда, статусы автомобилей',result:'Электронный путевой лист и договор по SMS работают в Трейд Такси'},
- 'erp-meetings': {task:'Встречи, задачи и учёт работы финдиректоров в ERP',result:'3 итерации тестов, 170 наблюдений, 13 правок: форма встречи стала чек-листом'},
- 'noboring-ds': {task:'Токены, компоненты и правила поведения для финансовой ERP',result:'Три уровня токенов, тема переключается в одном слое; разделы ERP собираются из библиотеки параллельно'},
- 'research-appeals': {task:'Проверка сценария входящих обращений и меток риска',result:'6 заданий, 104 наблюдения: вместо меток риска — отдельный реестр и процесс обращений'},
- 'selection': {task:'Подбор финдиректоров под параметры клиента',result:'Решение о договоре — за 2 дня вместо месяца'},
+ 'taxi-epl': {task:'Приложение водителя и админка: путевые листы, аренда и рабочие статусы',result:'ЭПЛ и договоры по SMS работают в Трейд Такси'},
+ 'erp-meetings': {task:'Встречи, задачи и учёт работы финдиректоров в ERP',result:'Финдиректора ведут встречи и задачи в ERP, а итоги встречи записывают в чек-лист'},
+ 'noboring-ds': {task:'Общая библиотека и правила поведения для финансовой ERP',result:'UX lead собирает интерфейсы из библиотеки; разделы проектируются параллельно'},
+ 'research-appeals': {task:'Как сотрудники принимают и обрабатывают обращения клиентов',result:'По итогам тестов спроектировали реестр обращений'},
+ 'selection': {task:'Как сотрудник собирает список финдиректоров под запрос клиента',result:'Клиенты принимают решение о договоре за два дня вместо месяца'},
 };
 ---
 <div class="command-page" data-selected-case={selectedCase}>
@@ -29,9 +29,9 @@ const outcomes: Record<string,{task:string;result:string}> = {
     <section class="command-hero" aria-labelledby="hero-title">
       {!selectedCase && <HeroBlueprint palette="command" client:idle />}
       <div class="command-copy">
-        <p class="command-eyebrow"><span></span>Продуктовый дизайнер · открыт к предложениям</p>
-        <h1 id="hero-title"><span>Проектирую</span><span>B2B-системы</span></h1>
-        <p class="command-intro">ERP, рабочие инструменты и дизайн-системы. Разбираю процесс, проектирую сценарии со всеми состояниями и проверяю их на прототипах в коде.</p>
+        <p class="command-eyebrow"><span></span>Открыт к предложениям</p>
+        <h1 id="hero-title"><span>Продуктовый</span><span>дизайнер</span></h1>
+        <p class="command-intro">ERP, рабочие инструменты и дизайн-системы. От исследования задачи до интерфейса и интерактивного прототипа.</p>
         <div class="command-actions"><a class="command-primary" href={withBase('/#projects')}><span>Смотреть работы</span><span aria-hidden="true">↓</span></a><a class="command-secondary" href={site.telegram} target="_blank" rel="noopener">Telegram {site.telegramHandle}</a></div>
         
       </div>
@@ -46,7 +46,7 @@ const outcomes: Record<string,{task:string;result:string}> = {
       <nav class="command-project-buttons" aria-label="Открыть кейс">
         {cases.map((c, i) => <a class="command-project-card" href={withBase(`/cases/${c.id}`)} data-project={i} data-project-id={c.id} aria-label={`Открыть кейс: ${c.data.cardTitle}`}>
           <div class="command-project-cover"><img src={withBase(c.data.cover!)} alt={`Интерфейсы проекта ${c.data.cardTitle}`} width="960" height="600" loading="lazy"/><span class="command-number">0{i+1}</span><span class="command-image-action" aria-hidden="true">Открыть кейс ↗</span></div>
-          <div class="command-project-info"><p class="command-project-company">{c.data.company} · {c.data.type}</p><h3>{c.data.cardTitle}</h3><p class="command-project-task">{outcomes[c.id]?.task ?? c.data.summary}</p><p class="command-project-result"><span>Результат</span>{outcomes[c.id]?.result ?? c.data.status}</p></div>
+          <div class="command-project-info"><p class="command-project-company">{c.data.company} · {c.data.type}</p><h3>{names[c.id] ?? c.data.cardTitle}</h3><p class="command-project-task">{outcomes[c.id]?.task ?? c.data.summary}</p><p class="command-project-result"><span>Результат</span>{outcomes[c.id]?.result ?? c.data.status}</p></div>
         </a>)}
       </nav>
     </section>

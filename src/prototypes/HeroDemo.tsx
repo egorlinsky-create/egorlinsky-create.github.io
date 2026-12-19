@@ -150,7 +150,7 @@ export default function HeroDemo() {
       </div>
 
       <figcaption className="hd-caption">
-        <span>Задача агенту → экран из компонентов дизайн-системы. Иллюстрация процесса, данные демонстрационные.</span>
+        <span>Как агент собирает экран из компонентов дизайн-системы. Данные демонстрационные.</span>
         {!reduce && (
           <button type="button" onClick={() => setPlaying((p) => !p)} aria-pressed={!playing}>
             {playing ? 'Пауза' : 'Продолжить'}

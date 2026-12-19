@@ -4,7 +4,7 @@ export const site = {
   city: 'Ростов-на-Дону',
   title: 'Евгений Горлинский — продуктовый дизайнер B2B-систем',
   description:
-    'Проектирую сложные B2B-системы и собираю прототипы уровня прода в AI-агентах. Кейсы: ERP для финдиректоров, платформа для таксопарков, Noboring Design System.',
+    'Проектирую рабочие интерфейсы и проверяю их на интерактивных прототипах. В портфолио есть ERP для финдиректоров, платформа для таксопарков и дизайн-система Нескучных финансов.',
   telegram: 'https://t.me/jonikcobra',
   github: 'https://github.com/egorlinsky-create/egorlinsky-create.github.io',
   telegramHandle: '@jonikcobra',

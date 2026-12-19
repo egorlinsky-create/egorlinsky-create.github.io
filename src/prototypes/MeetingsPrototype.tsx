@@ -421,7 +421,7 @@ function Drawer({
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && addCheck()}
-        aria-label="Новый пункт чек-листа, Enter — добавить"
+        aria-label="Введите пункт чек-листа и нажмите Enter"
       />
       {item.checklist.length === 0 ? (
         <p className="mt-2 text-[13px] text-[#64748b]">Пунктов нет. Добавьте план встречи или шаги задачи.</p>
@@ -641,7 +641,7 @@ export default function MeetingsPrototype() {
           {chips.map((c) => (
             <span key={c.key} className="nfm-chip">
               {c.label}
-              <button type="button" aria-label={`Убрать условие «${c.label}»`} onClick={c.drop}>
+              <button type="button" aria-label={`Убрать фильтр «${c.label}»`} onClick={c.drop}>
                 ✕
               </button>
             </span>

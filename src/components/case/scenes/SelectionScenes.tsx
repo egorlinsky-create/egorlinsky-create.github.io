@@ -196,7 +196,7 @@ export function TimeToDecision() {
           </div>
           <div>
             <div className="flex items-baseline justify-between text-[13px]">
-              <span className="text-muted">Стало: подборка под параметры клиента</span>
+              <span className="text-muted">Стало: список кандидатов по запросу клиента</span>
               <span className="text-[22px] font-semibold tracking-tight text-st-green">2 дня</span>
             </div>
             <div className="mt-2 grid grid-cols-[repeat(30,1fr)] gap-[3px]">

@@ -1707,7 +1707,7 @@ html[data-inspect='on'] {
 @media(max-width:1100px) and (min-width:641px) {.command-page .command-copy h1 {font-size:8.55vw;}.command-page .command-hero {gap:24px;}.command-page .command-intro {font-size:15px;}}
 @media(max-width:640px) {.command-page .command-copy {padding:48px 0 0;}.command-page .command-copy h1 {font-size:calc((100vw - 64px)/4.74);line-height:.93;margin-block:28px;}.command-page .command-intro {max-width:34ch;}.command-page .command-person {margin-top:36px;}}
 
-/* Главная = концепт Command: оффер в H1, второе действие, кнопки чертежа и ⌘K в тёмной шапке. */
+/* Главная Command: второе действие, чертёж и поиск в тёмной шапке. */
 .command-header {
   --c-line: var(--command-line);
   --c-muted: var(--command-muted);
@@ -1717,13 +1717,9 @@ html[data-inspect='on'] {
   --c-surface-2: var(--command-raised);
 }
 .command-header nav { align-items:center; }
-.command-page .command-copy h1 { font-size:clamp(76px,10vw,160px); }
-.command-page .command-copy h1 span+span { font-size:.925em; }
 .command-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:32px; }
 .command-actions .command-primary { margin-top:0; }
 .command-secondary { font-size:14px; color:var(--command-text); text-decoration:underline; text-decoration-color:var(--command-line); text-underline-offset:5px; }
-@media(max-width:1100px) and (min-width:641px) { .command-page .command-copy h1 { font-size:9.7vw; } }
 @media(max-width:640px) {
-  .command-page .command-copy h1 { font-size:calc((100vw - 64px)/4.3); }
   .command-header nav .bp-toggle, .command-header nav .cmdk-trigger { display:none; }
 }
