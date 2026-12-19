@@ -331,7 +331,7 @@ function FormScreen({
 
       <div className="flex-1 overflow-y-auto px-4 pt-6 pb-4">
         <h3 className="text-[24px] leading-tight font-bold">Выехать на линию</h3>
-        <p className="mt-1 text-[13px] leading-snug text-[var(--tt-text-3)]">Выезд на линию доступен только при наличии электронного путевого листа</p>
+        <p className="mt-1 text-[13px] leading-snug text-[var(--tt-text-3)]">Получите путевой лист, чтобы выйти на линию</p>
 
         <div className="mt-6">
           {photo === 'empty' ? (
