@@ -391,7 +391,7 @@ export default function SelectionPrototype() {
       {finish && (
         <Modal title="Завершить подборку" labelId={ids.finish} onClose={() => setFinish(false)}>
           <p className="nf-desc" style={{ fontSize: 15, lineHeight: '22px', marginTop: 8 }}>
-            Укажите данные о клиенте, чтобы финдиректор мог подготовиться к встрече.
+            Заполните обязательные, чтобы ФД мог качественно подготовиться к встрече с клиентом
           </p>
           <label className="nf-field">
             <span className="nf-label" style={{ fontSize: 14, color: 'var(--nf-text)' }}>
@@ -432,7 +432,7 @@ export default function SelectionPrototype() {
               <option>Смотрины</option>
             </select>
           </label>
-          {finishErr && <p className="nf-desc nf-desc--error mt-3">Укажите продукт и чек клиента, чтобы завершить подборку.</p>}
+          {finishErr && <p className="nf-desc nf-desc--error mt-3">Заполните продукт и чек клиента — без них ФД не подготовится к встрече.</p>}
           <div className="mt-6 grid grid-cols-2 gap-2">
             <button type="button" className="nf-btn nf-btn--secondary" onClick={() => setFinish(false)}>
               Отменить
@@ -449,7 +449,7 @@ export default function SelectionPrototype() {
           <div className="text-center">
             <h4 style={{ fontSize: 20, fontWeight: 500 }}>Подборка «{name}» отправлена</h4>
             <p className="nf-desc" style={{ fontSize: 14, marginTop: 8 }}>
-              {picked.length} {plural(picked.length, 'ФД', 'ФД', 'ФД')} в подборке
+              {picked.length} {plural(picked.length, 'ФД', 'ФД', 'ФД')} под параметры клиента
             </p>
             <button type="button" className="nf-btn nf-btn--secondary mt-4" onClick={reset}>
               Начать заново
