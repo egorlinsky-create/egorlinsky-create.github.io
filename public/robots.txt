@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://egorlinsky-create.github.io/sitemap-index.xml
