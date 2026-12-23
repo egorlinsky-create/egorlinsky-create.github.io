@@ -1,0 +1,97 @@
+---
+import { withBase } from '@/lib/utils';
+
+/**
+ * Живой стенд прототипа во фрейме: вкладки версий, кадр 1440×900 масштабируется под колонку.
+ * Стенд — собранный сайт в public/demos/<name>/, ссылки относительные.
+ */
+interface Tab {
+  label: string;
+  src: string;
+  hint: string;
+}
+interface Props {
+  title: string;
+  tabs: Tab[];
+  note?: string;
+}
+const { title, tabs, note = 'Данные демонстрационные' } = Astro.props;
+const id = `sd-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="sd not-prose overflow-hidden rounded-2xl border border-line bg-surface-2" aria-label={title} data-stand={id}>
+  <header class="flex flex-col items-start gap-3 border-b border-line bg-surface px-5 py-3">
+    <p class="text-[15px] font-semibold">{title}</p>
+    <div class="inline-flex flex-wrap gap-1 rounded-xl bg-surface-2 p-1" role="tablist" aria-label="Версия прототипа">
+      {tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="sd-tab rounded-lg px-3 py-1.5 text-[14px]"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-src={withBase(t.src)}
+          data-note={t.hint}
+        >{t.label}</button>
+      ))}
+    </div>
+  </header>
+  <div class="sd-viewport" data-viewport>
+    <iframe
+      src={withBase(tabs[0].src)}
+      title={`${title}: ${tabs[0].label}`}
+      loading="lazy"
+      class="sd-frame"
+      data-frame
+    ></iframe>
+  </div>
+  <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-5 py-3 text-[13px] text-muted">
+    <span data-hint>{tabs[0].hint}</span>
+    <span>
+      {note} · <a class="link" href={withBase(tabs[0].src)} target="_blank" rel="noopener" data-open>Открыть на весь экран</a>
+    </span>
+  </footer>
+</section>
+
+<style>
+  .sd-viewport { position: relative; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden; background: var(--color-bg); }
+  .sd-frame { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  .sd-tab { color: var(--color-muted); transition: background-color 0.15s, color 0.15s; }
+  .sd-tab:hover { color: var(--color-text); }
+  .sd-tab[aria-selected='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  .sd-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .sd-tab { transition: none; } }
+</style>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>('[data-stand]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = '1';
+      const vp = root.querySelector<HTMLElement>('[data-viewport]')!;
+      const frame = root.querySelector<HTMLIFrameElement>('[data-frame]')!;
+      const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+      const open = root.querySelector<HTMLAnchorElement>('[data-open]')!;
+      const fit = () => { frame.style.transform = `scale(${vp.clientWidth / 1440})`; };
+      new ResizeObserver(fit).observe(vp);
+      fit();
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const select = (btn: HTMLButtonElement) => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+        frame.src = btn.dataset.src!;
+        frame.title = btn.textContent ?? '';
+        hint.textContent = btn.dataset.note ?? '';
+        open.href = btn.dataset.src!;
+      };
+      tabs.forEach((btn, i) => {
+        btn.addEventListener('click', () => select(btn));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          select(next);
+        });
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>
