@@ -83,7 +83,7 @@ import StandDemo from '@/components/case/StandDemo.astro';
 <Compare
   before="/images/moderated-research/before.webp"
   after="/images/moderated-research/after.webp"
-  caption="**Было → стало:** планировщик справа и быстрые вкладки заменили период, поиск и сортировка в одной строке, а связи и даты правятся прямо в карточке. Потяните разделитель. Данные демонстрационные"
+  caption="**Было → стало:** планировщик «План / Статистика» справа заменили период, поиск и сортировка в одной строке, а связи и даты правятся прямо в карточке. Потяните разделитель. Данные демонстрационные"
 />
 
 На стенде заложен модуль для тестов: виджет заданий, засчитывание по состоянию экрана, оценка сложности после задания, заметки модератора и запись кликов. Задания описаны файлом и версионируются вместе с прототипом.
@@ -137,7 +137,7 @@ import StandDemo from '@/components/case/StandDemo.astro';
 <StandDemo
   title="Попробуй сам: раздел до и после тестов"
   tabs={[
-    { label: 'Было', src: '/demos/meetings-tasks/index.html?scene=flt-quick', hint: 'Раздел до исследования: планировщик справа. Статичный снимок экрана' },
+    { label: 'Было', src: '/demos/meetings-tasks-old/index.html?scene=agenda-live', hint: 'До исследования: список и планировщик «План / Статистика» справа. Кликабельна' },
     { label: 'Вариант A', src: '/demos/meetings-tasks/index.html?scene=agenda-live', hint: 'Первая версия стенда: фильтры, таблица, без периода. Кликабельна' },
     { label: 'Стало', src: '/demos/meetings-tasks/index.html?scene=agenda-live&v=period', hint: 'После тестов: период, правка в списке, связи, быстрое создание. Кликабельна' },
   ]}
