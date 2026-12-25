@@ -22,11 +22,22 @@ const districts = [
   </div>
   <figcaption class="city-caption">
     <span>Выберите проект на карте</span>
-    <details class="city-demo">
-      <summary>Как я собираю прототипы</summary>
-      <div class="city-demo-content"><HeroDemo client:visible /></div>
-    </details>
+    <button class="city-demo-trigger" type="button" aria-haspopup="dialog" aria-controls="city-demo-dialog">
+      Как я собираю прототипы
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5h7.5V11M12 4 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </figcaption>
+  <dialog id="city-demo-dialog" class="city-demo-dialog" aria-labelledby="city-demo-title">
+    <div class="city-demo-panel">
+      <header class="city-demo-header">
+        <h2 id="city-demo-title">Как я собираю прототипы</h2>
+        <button class="city-demo-close" type="button" aria-label="Закрыть" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="city-demo-content"><HeroDemo client:visible /></div>
+    </div>
+  </dialog>
 </figure>
 <style>
   .city-figure{position:relative;min-width:0;margin:0;align-self:center;}
@@ -41,20 +52,31 @@ const districts = [
   .city-pin:hover,.city-pin:focus-visible{z-index:2;}
   .city-pin:hover .city-pin-label,.city-pin:focus-visible .city-pin-label{background:var(--c-accent);color:var(--c-on-accent);transform:translateY(-3px);}
   .city-caption{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-top:8px;font-size:13px;color:var(--c-muted);min-width:0;}
-  .city-demo{position:relative;text-align:right;}
-  .city-demo summary{cursor:pointer;list-style:none;color:var(--c-text);font-weight:500;white-space:nowrap;}
-  .city-demo summary::-webkit-details-marker{display:none;}
-  .city-demo summary:after{content:' +';margin-left:5px;color:var(--c-muted);}
-  .city-demo[open] summary:after{content:' −';}
-  .city-demo-content{position:absolute;z-index:5;right:0;top:28px;width:min(470px,calc(100vw - 40px));text-align:left;background:var(--c-surface);padding:12px;border:1px solid var(--c-line);border-radius:20px;box-shadow:0 20px 55px rgb(0 0 0/.18);}
+  .city-demo-trigger{display:inline-flex;align-items:center;gap:6px;min-height:28px;margin-block:-5px;padding:4px 0;color:var(--c-text);font-weight:500;cursor:pointer;text-align:left;}
+  .city-demo-trigger:hover{color:var(--c-accent);}
+  .city-demo-trigger svg{flex-shrink:0;color:var(--c-muted);}
+  .city-demo-trigger:focus-visible,.city-demo-close:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px;}
+  .city-demo-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(640px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;overflow:hidden;text-align:left;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-line);border-radius:24px;box-shadow:0 24px 72px rgb(0 0 0/.20);}
+  .city-demo-dialog::backdrop{background:var(--c-overlay);}
+  .city-demo-panel{display:flex;flex-direction:column;max-height:calc(100dvh - 34px);min-height:0;}
+  .city-demo-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;flex-shrink:0;border-bottom:1px solid var(--c-line);}
+  .city-demo-header h2{font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:600;}
+  .city-demo-close{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--c-muted);}
+  .city-demo-close:hover{background:var(--c-surface-2);color:var(--c-text);}
+  .city-demo-content{padding:20px;overflow-y:auto;overscroll-behavior:contain;min-height:0;}
+  :global(html:has(.city-demo-dialog[open])){overflow:hidden;}
   @media(max-width:639px){
     .city-stage{margin-inline:0;}
     .city-pin-label{min-height:34px;padding:7px 10px;font-size:13px;}
     .city-pin-stem{height:14px;}
     .city-caption{align-items:flex-start;margin-top:0;font-size:12px;gap:8px;flex-wrap:wrap;}
-    .city-demo[open]{width:100%;text-align:left;}
-    .city-demo[open] .city-demo-content{position:static;width:100%;margin-top:8px;}
+    .city-demo-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:20px;}
+    .city-demo-panel{max-height:calc(100dvh - 26px);}
+    .city-demo-header{padding:8px 12px 8px 16px;gap:8px;}
+    .city-demo-header h2{font-size:18px;}
+    .city-demo-content{padding:12px;}
   }
+  @media print{.city-demo-trigger,.city-demo-dialog{display:none!important;}}
   @media(prefers-reduced-motion:reduce){.city-world,.city-pin-label{transition:none;transform:none;}.city-pin:hover .city-pin-label,.city-pin:focus-visible .city-pin-label{transform:none;}}
 </style>
 <script>
@@ -62,6 +84,25 @@ const districts = [
     document.querySelectorAll<HTMLElement>('[data-city-hero]').forEach(figure=>{
       if(figure.dataset.bound)return;
       figure.dataset.bound='1';
+      const trigger=figure.querySelector<HTMLButtonElement>('.city-demo-trigger');
+      const dialog=figure.querySelector<HTMLDialogElement>('.city-demo-dialog');
+      const close=dialog?.querySelector<HTMLButtonElement>('.city-demo-close');
+      if(trigger&&dialog&&close){
+        trigger.addEventListener('click',()=>{
+          if(dialog.open)return;
+          dialog.showModal();
+          close.focus({preventScroll:true});
+        });
+        close.addEventListener('click',()=>dialog.close());
+        // Не закрываем окно после перетаскивания указателя из самого контента.
+        let backdropDown=false;
+        dialog.addEventListener('pointerdown',ev=>{backdropDown=ev.target===dialog;});
+        dialog.addEventListener('click',ev=>{
+          if(backdropDown&&ev.target===dialog)dialog.close();
+          backdropDown=false;
+        });
+        dialog.addEventListener('close',()=>{trigger.focus({preventScroll:true});});
+      }
       const stage=figure.querySelector<HTMLElement>('.city-stage');
       if(!stage)return;
       const reduce=matchMedia('(prefers-reduced-motion: reduce)');
