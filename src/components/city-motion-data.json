@@ -1,0 +1,92 @@
+{
+  "size": [
+    1440,
+    1180
+  ],
+  "windows": [
+    {
+      "file": "window-light-1.webp",
+      "x": 501,
+      "y": 210,
+      "width": 195,
+      "height": 334,
+      "duration": 13,
+      "delay": -3,
+      "strength": 0.64
+    },
+    {
+      "file": "window-light-2.webp",
+      "x": 507,
+      "y": 260,
+      "width": 331,
+      "height": 209,
+      "duration": 17,
+      "delay": -7,
+      "strength": 0.52
+    },
+    {
+      "file": "window-light-3.webp",
+      "x": 542,
+      "y": 191,
+      "width": 247,
+      "height": 356,
+      "duration": 21,
+      "delay": -13,
+      "strength": 0.6
+    }
+  ],
+  "paths": [
+    {
+      "name": "east",
+      "start": [
+        290.31,
+        613.736
+      ],
+      "end": [
+        953.253,
+        851.335
+      ],
+      "size": [
+        104,
+        74
+      ],
+      "offset": [
+        52.0,
+        52.954
+      ]
+    },
+    {
+      "name": "west",
+      "start": [
+        994.823,
+        824.848
+      ],
+      "end": [
+        331.879,
+        587.249
+      ],
+      "size": [
+        104,
+        72
+      ],
+      "offset": [
+        52.0,
+        50.954
+      ]
+    }
+  ],
+  "billboard": [
+    [
+      1167.65,
+      637.882
+    ],
+    [
+      1257.31,
+      580.755
+    ],
+    [
+      1167.65,
+      719.03
+    ]
+  ]
+}

@@ -87,8 +87,7 @@ const ogImage = image ? new URL(withBase(image), Astro.site).toString() : undefi
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.setTimeout(
           () => {
-            if (sessionStorage.getItem(FROM_HOME_KEY) && history.length > 1) history.back();
-            else navigate(homeHref);
+            navigate(homeHref);
           },
           reduce ? 0 : 200,
         );
@@ -103,6 +102,7 @@ const ogImage = image ? new URL(withBase(image), Astro.site).toString() : undefi
         if (panel) {
           sessionStorage.setItem(LAST_CASE_KEY, panel.dataset.casePanel ?? '');
           panel.querySelector<HTMLElement>('[data-panel-title]')?.focus({ preventScroll: true });
+          if(location.hash){requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'}));}
           document.querySelectorAll<HTMLElement>('[data-panel-close]').forEach((el) =>
             el.addEventListener('click', (e) => {
               e.preventDefault();
@@ -120,7 +120,15 @@ const ogImage = image ? new URL(withBase(image), Astro.site).toString() : undefi
       }
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && isPanelPage()) closePanel();
+        const panel=document.querySelector<HTMLElement>('[data-case-panel]');
+        if(!panel||document.querySelector('dialog[open]'))return;
+        if(e.key==='Escape'){closePanel();return;}
+        if(e.key==='Tab'){
+          const items=[...panel.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+          if(!items.length)return;const first=items[0],last=items.at(-1)!;
+          if(e.shiftKey&&(document.activeElement===first||!items.includes(document.activeElement as HTMLElement))){e.preventDefault();last.focus();}
+          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+        }
       });
 
       document.addEventListener('astro:after-swap', restoreScroll);

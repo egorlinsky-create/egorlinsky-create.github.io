@@ -1,0 +1,22 @@
+---
+import { withBase } from '@/lib/utils';
+const { slug, cover, eager=false } = Astro.props;
+const img=(p:string)=>withBase('/images/'+p);
+---
+<div class:list={['editorial-scene',`scene-${slug}`]} aria-hidden="true">
+{slug==='taxi-epl' ? <>
+ <div class="scene-taxi-copy"><span>База Такси</span><strong>Одна смена.<br/>Две стороны.</strong><p>Водитель и таксопарк</p></div><img class="scene-taxi-photo" src={img('taxi-epl/behance/hero-scene.webp')} width="695" height="843" loading={eager?'eager':'lazy'} decoding="async" alt=""/>
+</> : slug==='noboring-ds' ? <>
+ <div class="scene-ds-top"><span>Foundation → UI Library</span><b>87<span>%</span></b></div><img class="scene-ds-buttons" src={img('noboring-ds/showcase/buttons-excerpt.webp')} width="995" height="405" alt="" loading="lazy"/><img class="scene-ds-chart" src={img('noboring-ds/showcase/chart-line.webp')} width="500" height="280" alt="" loading="lazy"/>
+</> : slug==='nf-ux-tests' ? <>
+ <div class="scene-ux-title"><span>Модерируемые UX-тесты</span><strong>30–40 <small>сек</small></strong><p><s>≈5 мин</s> · оценка прежнего сценария</p></div><img class="scene-ux-period" src={img('nf-ux-tests/nf-period-crop.jpg')} width="544" height="424" alt="" loading="lazy"/><div class="scene-ux-evidence"><b>51</b><span>наблюдение</span><i></i><b>4</b><span>сессии</span></div>
+</> : slug==='kinoplan' ? <>
+ <span class="scene-kinoplan-label">Два места рядом</span><img class="scene-kinoplan-desktop" src={img('kinoplan/seats-desktop.webp')} width="1800" height="1251" alt="" loading="lazy"/><img class="scene-kinoplan-mobile" src={img('kinoplan/seats-mobile.webp')} width="780" height="1688" alt="" loading="lazy"/>
+</> : slug==='erp-meetings' ? <>
+ <div class="scene-erp-copy"><span>Из таблиц в ERP</span><strong>170</strong><p>наблюдений</p></div><div class="scene-erp-choices"><div>Работа с НФ <small>Не видит клиент</small></div><div>Работа с клиентом <small>Видит клиент</small></div></div><div class="scene-erp-change"><span>13 правок в макет</span><span>3 итерации</span></div>
+</> : slug==='research-appeals' ? <>
+ <div class="scene-appeals-title"><span>Исследование</span><strong>104</strong><p>наблюдения</p></div><div class="scene-appeals-flow"><div class="scene-appeals-before"><span>Исходная гипотеза</span><b>Метка риска</b></div><span class="scene-appeals-connector" aria-hidden="true"></span><div class="scene-appeals-after"><span>Решение</span><b>Входящие обращения</b><div><i>Принять</i><i>Назначить</i><i>Закрыть</i></div></div></div>
+</> : slug==='selection' ? <>
+ <div class="scene-selection-copy"><span>От заявки до решения</span><strong>2 дня</strong><p>вместо месяца</p></div><img class="scene-selection-flow" src={img('selection/sel-finish-modal.webp')} width="370" height="488" alt="" loading="lazy"/>
+</> : cover ? <img src={withBase(cover)} alt="" loading={eager?'eager':'lazy'} /> : null}
+</div>
