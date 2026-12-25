@@ -1,0 +1,82 @@
+---
+import { withBase } from '@/lib/utils';
+import HeroDemo from '@/prototypes/HeroDemo';
+const districts = [
+  { title: 'Нескучные финансы', href: 'noboring-ds', label:'НФ', x:42.42, y:13.65, caption:'Дизайн-система ERP' },
+  { title: 'Киноплан', href: 'kinoplan', label:'Киноплан', x:74.98, y:45.74, caption:'Покупка билетов' },
+  { title: 'База Такси', href: 'taxi-epl', label:'База Такси', x:25.08, y:55.41, caption:'Приложение и админка' },
+];
+---
+<figure class="city-figure" data-city-hero>
+  <div class="city-stage" aria-label="Интерактивная иллюстрация трёх проектов">
+    <div class="city-world">
+      <img class="city-render" src={withBase('/images/home/city/city.webp')} width="1440" height="1180" alt="Архитектурный 3D-макет: деловой район, кинотеатр и таксопарк" fetchpriority="high" decoding="async" />
+      {districts.map(d => (
+        <a class="city-pin" href={withBase('/cases/' + d.href)} data-case-link={d.href} aria-label={'Открыть кейс «' + d.title + '»: ' + d.caption} style={'--pin-x:'+d.x+'%;--pin-y:'+d.y+'%'}>
+          <span class="city-pin-label">{d.label}</span>
+          <span class="city-pin-stem" aria-hidden="true"></span>
+          <span class="city-pin-point" aria-hidden="true"></span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <figcaption class="city-caption">
+    <span>Выберите проект на карте</span>
+    <details class="city-demo">
+      <summary>Как я собираю прототипы</summary>
+      <div class="city-demo-content"><HeroDemo client:visible /></div>
+    </details>
+  </figcaption>
+</figure>
+<style>
+  .city-figure{position:relative;min-width:0;margin:0;align-self:center;}
+  .city-stage{position:relative;isolation:isolate;aspect-ratio:1440/1180;margin-inline:-16px;perspective:1050px;}
+  .city-stage:before{content:'';position:absolute;inset:10% 5% 7%;border-radius:46% 54% 60% 40% / 49% 45% 55% 51%;background:var(--c-surface-2);opacity:.56;transform:rotate(-8deg);z-index:-1;}
+  .city-world{position:absolute;inset:0;transform:rotateX(var(--city-rx,0deg)) rotateY(var(--city-ry,0deg));transition:transform 420ms cubic-bezier(.22,1,.36,1);transform-origin:center;will-change:transform;}
+  .city-render{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 16px 16px rgb(22 22 20/.12));}
+  .city-pin{position:absolute;top:var(--pin-y);left:var(--pin-x);display:grid;justify-items:center;transform:translate(-50%,-100%);text-decoration:none;color:var(--c-text);padding:4px 0 0;z-index:1;white-space:nowrap;outline-offset:3px;}
+  .city-pin-label{display:block;min-height:36px;padding:8px 12px;border-radius:20px;background:var(--c-surface);border:1px solid var(--c-line);box-shadow:0 6px 16px rgb(0 0 0/.08);font-size:14px;font-weight:600;line-height:18px;transition:background 180ms ease,color 180ms ease,transform 180ms ease;}
+  .city-pin-stem{display:block;width:1px;height:20px;background:var(--c-accent);opacity:.7;}
+  .city-pin-point{width:9px;height:9px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 3px var(--c-surface);}
+  .city-pin:hover,.city-pin:focus-visible{z-index:2;}
+  .city-pin:hover .city-pin-label,.city-pin:focus-visible .city-pin-label{background:var(--c-accent);color:var(--c-on-accent);transform:translateY(-3px);}
+  .city-caption{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-top:8px;font-size:13px;color:var(--c-muted);min-width:0;}
+  .city-demo{position:relative;text-align:right;}
+  .city-demo summary{cursor:pointer;list-style:none;color:var(--c-text);font-weight:500;white-space:nowrap;}
+  .city-demo summary::-webkit-details-marker{display:none;}
+  .city-demo summary:after{content:' +';margin-left:5px;color:var(--c-muted);}
+  .city-demo[open] summary:after{content:' −';}
+  .city-demo-content{position:absolute;z-index:5;right:0;top:28px;width:min(470px,calc(100vw - 40px));text-align:left;background:var(--c-surface);padding:12px;border:1px solid var(--c-line);border-radius:20px;box-shadow:0 20px 55px rgb(0 0 0/.18);}
+  @media(max-width:639px){
+    .city-stage{margin-inline:0;}
+    .city-pin-label{min-height:34px;padding:7px 10px;font-size:13px;}
+    .city-pin-stem{height:14px;}
+    .city-caption{align-items:flex-start;margin-top:0;font-size:12px;gap:8px;flex-wrap:wrap;}
+    .city-demo[open]{width:100%;text-align:left;}
+    .city-demo[open] .city-demo-content{position:static;width:100%;margin-top:8px;}
+  }
+  @media(prefers-reduced-motion:reduce){.city-world,.city-pin-label{transition:none;transform:none;}.city-pin:hover .city-pin-label,.city-pin:focus-visible .city-pin-label{transform:none;}}
+</style>
+<script>
+  function setupCity(){
+    document.querySelectorAll<HTMLElement>('[data-city-hero]').forEach(figure=>{
+      if(figure.dataset.bound)return;
+      figure.dataset.bound='1';
+      const stage=figure.querySelector<HTMLElement>('.city-stage');
+      if(!stage)return;
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+      stage.addEventListener('pointermove',ev=>{
+        if(reduce.matches||ev.pointerType!=='mouse')return;
+        const r=stage.getBoundingClientRect(),nx=(ev.clientX-r.left)/r.width-.5,ny=(ev.clientY-r.top)/r.height-.5;
+        stage.style.setProperty('--city-rx', (-ny*5).toFixed(2)+'deg');
+        stage.style.setProperty('--city-ry', (nx*5).toFixed(2)+'deg');
+      },{passive:true});
+      const reset=()=>{stage.style.removeProperty('--city-rx');stage.style.removeProperty('--city-ry');};
+      stage.addEventListener('pointerleave',reset);
+      stage.addEventListener('focusin',reset);
+      stage.addEventListener('pointercancel',reset);
+    })
+  }
+  document.addEventListener('astro:page-load',setupCity);
+  setupCity();
+</script>
