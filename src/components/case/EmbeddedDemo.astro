@@ -1,0 +1,39 @@
+---
+import {withBase} from '@/lib/utils';
+interface Props { url:string; title:string; poster:string; description:string }
+const {url,title,poster,description}=Astro.props;
+---
+<portfolio-demo class="not-prose embedded-demo" data-url={url}>
+  <div class="demo-intro"><div><p class="demo-eyebrow">Интерактивный прототип</p><h3>{title}</h3><p>{description}</p></div><a href={url} target="_blank" rel="noopener noreferrer" class="demo-external">В новой вкладке</a></div>
+  <div class="demo-stage">
+    <div class="demo-placeholder"><img src={withBase(poster)} alt="Предпросмотр схемы зала в прототипе" loading="lazy" decoding="async"/><div class="demo-launch"><button type="button" data-launch>Запустить прототип</button><p>Демонстрационные данные</p></div></div>
+    <div class="demo-live" hidden><div class="demo-frame"><iframe title={title} loading="lazy" sandbox="allow-scripts allow-forms allow-popups allow-downloads" referrerpolicy="no-referrer" ></iframe></div><button type="button" class="demo-reset" data-reset>Перезапустить демо</button></div>
+  </div>
+  <p class="demo-note">Это тестовое задание. Оплата и выпуск билета имитируются, деньги не списываются.</p>
+</portfolio-demo>
+<style>
+  .embedded-demo{display:block;border:1px solid var(--c-line);border-radius:24px;overflow:hidden;background:var(--c-surface);}
+  .demo-intro {display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:24px 28px;}
+  .demo-eyebrow{font-size:14px;color:var(--c-muted);font-weight:600;margin-bottom:8px;}
+  .demo-intro h3{font-size:clamp(24px,2.5vw,32px);font-weight:650;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;}
+  .demo-intro p:last-child{font-size:16px;color:var(--c-muted);line-height:1.5;margin-top:12px;max-width:58ch;}
+  .demo-external{flex-shrink:0;min-height:44px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;color:var(--c-accent);text-decoration:underline;text-underline-offset:3px;}
+  .demo-stage{border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);min-width:0;background:var(--c-surface-2);}
+  .demo-placeholder{position:relative;overflow:hidden;min-height:280px;display:grid;align-items:center;justify-items:center;}
+  .demo-placeholder img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;}
+  .demo-launch{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;padding:24px;background:rgb(10 10 14 / .27);}
+  .demo-launch button{min-height:48px;padding:12px 24px;border-radius:14px;background:var(--c-accent);color:var(--c-on-accent);font-weight:650;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0 / .2);}
+  .demo-launch p{margin-top:12px;font-size:14px;color:#fff;text-shadow:0 1px 5px #000;}
+  .demo-frame{position:relative;overflow:hidden;height:min(840px,85vh);min-height:560px;background:#fff;}
+  .demo-live iframe{display:block;position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;transform-origin:top left;}
+  .demo-live[hidden],.demo-placeholder[hidden]{display:none!important;}
+  .demo-reset{display:block;min-height:44px;padding:12px 24px;font-size:14px;color:var(--c-accent);font-weight:600;cursor:pointer;}
+  .demo-note{padding:16px 28px;color:var(--c-muted);font-size:14px;line-height:1.5;}
+  @media(max-width:680px){.demo-intro{display:block;padding:20px}.demo-external{margin-top:8px}.demo-note{padding:16px 20px}.demo-placeholder{min-height:220px}.demo-frame{height:min(900px,calc(100dvh + 80px));min-height:600px}.embedded-demo{border-radius:20px}}
+</style>
+<script>
+  class PortfolioDemo extends HTMLElement {
+    connectedCallback(){if(this.dataset.ready)return;this.dataset.ready='true';const url=this.dataset.url;const launch=this.querySelector<HTMLButtonElement>('[data-launch]');const reset=this.querySelector<HTMLButtonElement>('[data-reset]');const iframe=this.querySelector<HTMLIFrameElement>('iframe');const live=this.querySelector<HTMLElement>('.demo-live');const frame=this.querySelector<HTMLElement>('.demo-frame');const placeholder=this.querySelector<HTMLElement>('.demo-placeholder');if(!url||!launch||!reset||!iframe||!live||!placeholder||!frame)return;const resize=()=>{const w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return;const scale=Math.min(1,w/390);iframe.style.width=`${Math.max(w,390)}px`;iframe.style.height=`${h/scale}px`;iframe.style.transform=`scale(${scale})`;};const ro=new ResizeObserver(resize);ro.observe(frame);document.addEventListener('astro:before-swap',()=>ro.disconnect(),{once:true});launch.addEventListener('click',()=>{live.hidden=false;placeholder.hidden=true;resize();iframe.src=url;iframe.focus();});reset.addEventListener('click',()=>{iframe.src=url;iframe.focus();});}
+  }
+  if(!customElements.get('portfolio-demo'))customElements.define('portfolio-demo',PortfolioDemo);
+</script>

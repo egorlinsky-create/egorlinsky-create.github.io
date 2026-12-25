@@ -16,7 +16,7 @@ import Figures from '@/components/case/Figures.astro';
 import Callout from '@/components/case/Callout.astro';
 import Meta from '@/components/case/Meta.astro';
 import Outcome from '@/components/case/Outcome.astro';
-import Prototype from '@/components/case/Prototype.astro';
+import EmbeddedDemo from '@/components/case/EmbeddedDemo.astro';
 
 <Figure src="/images/kinoplan/cover.webp" alt="Реальные экраны прототипа Киноплана: выбор мест на планшете и оформление заказа на телефоне" />
 
@@ -110,10 +110,7 @@ import Prototype from '@/components/case/Prototype.astro';
 
 <Figure src="/images/kinoplan/success.webp" fit="phone" caption="**Билеты готовы:** QR, места, сеанс и скачивание сразу на экране результата. Контакт и код обезличены." />
 
-<Prototype title="Демонстрационная покупка — от схемы зала до билета" note="Интерактивный HTML-прототип на GitHub Pages. Оплата и QR моделируются; реального списания нет.">
-  <p className="mb-4 text-sm text-muted">Можно выбрать места, проверить заказ и пройти альтернативные ветки оформления.</p>
-  <a className="inline-flex rounded-full bg-accent px-5 py-3 text-sm font-medium text-on-accent" href="https://egorlinsky-create.github.io/kinoplan-widget-redesign/prototype/index.html" target="_blank" rel="noopener noreferrer">Открыть интерактивный прототип</a>
-</Prototype>
+<EmbeddedDemo title="От выбранного места до билета" url="https://egorlinsky-create.github.io/kinoplan-widget-redesign/prototype/index.html" poster="/images/kinoplan/seats-desktop.webp" description="Выберите места, оформите заказ и пройдите альтернативные ветки покупки прямо на этой странице." />
 
 ## Одна система для мобильного и десктопного виджета
 

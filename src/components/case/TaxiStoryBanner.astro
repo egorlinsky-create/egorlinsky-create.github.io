@@ -1,0 +1,33 @@
+---
+import { withBase } from '@/lib/utils';
+---
+<section class="not-prose taxi-story-banner" aria-label="Приложение водителя и админка таксопарка">
+  <div class="taxi-story-copy">
+    <p class="taxi-story-label">База Такси · продуктовый дизайн</p>
+    <h2>Одна смена.<br />Две стороны.</h2>
+    <p class="taxi-story-summary">От запроса путевого листа в приложении водителя до контроля его выпуска сотрудником таксопарка.</p>
+    <a class="taxi-story-link" href="#taxi-scenarios">Посмотреть сценарии</a>
+  </div>
+  <div class="taxi-story-media">
+    <img src={withBase('/images/taxi-epl/behance/hero-scene.webp')} width="695" height="843" alt="Два экрана приложения База Такси и объёмная жёлтая шашка такси: активный ЭПЛ и ввод пробега" loading="eager" decoding="async" />
+  </div>
+</section>
+<style>
+  .taxi-story-banner {
+    /* Цвет фона исходной одобренной иллюстрации; акцент — фирменный жёлтый Базы Такси. */
+    --taxi-scene: #181b22;
+    --taxi-accent: #ffe600;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+    overflow: hidden; border-radius: 24px; background: var(--taxi-scene); color: #fff; isolation: isolate;
+  }
+  .taxi-story-copy { padding: clamp(24px, 4vw, 48px) 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px); position:relative; z-index:1; }
+  .taxi-story-label { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--taxi-accent); margin-bottom: 20px; }
+  .taxi-story-copy h2 { font-size: clamp(32px, 4.1vw, 52px); font-weight: 650; letter-spacing: -.035em; line-height: 1.08; }
+  .taxi-story-summary { color: #e3e3df; font-size: 17px; line-height: 1.65; margin-top: 20px; max-width: 32ch; }
+  .taxi-story-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:28px; padding: 10px 18px; border-radius: 12px; color:#222; background: var(--taxi-accent); font-size:15px; font-weight:650; }
+  .taxi-story-link:hover { filter: brightness(.94); }
+  .taxi-story-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .taxi-story-media { min-width:0; align-self: stretch; position: relative; display:grid; align-items:center; }
+  .taxi-story-media img { display:block; width:100%; height:auto; object-fit:contain; mask-image: linear-gradient(to right,transparent 0,#000 6%,#000 100%); }
+  @media (max-width: 680px) { .taxi-story-banner { grid-template-columns:1fr; border-radius:20px; }.taxi-story-copy{padding:8px 24px 28px;grid-row:2}.taxi-story-copy h2{font-size:32px}.taxi-story-label{margin-bottom:16px}.taxi-story-summary{margin-top:16px}.taxi-story-link{margin-top:20px}.taxi-story-media { grid-row:1; margin:0; max-width:100%; justify-self:center; width:100%; }.taxi-story-media img{max-height:300px;object-fit:contain;mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%);} }
+</style>

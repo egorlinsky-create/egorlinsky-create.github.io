@@ -1,0 +1,74 @@
+---
+import { withBase } from '@/lib/utils';
+const clips = [
+  { id: 'driver', label: 'Водитель', title: 'Получить ЭПЛ и выйти на линию', desc: 'Запросить путевой лист, ввести пробег, дождаться выпуска и открыть QR. Идентификаторы и QR скрыты.', filename:'driver-ui', width:360, height:740, duration:'11 сек', portrait:true, steps:['Запрос ЭПЛ и проверка пробега', 'Ожидание выпуска', 'Активный ЭПЛ и предъявление QR'] },
+  { id: 'fines', label: 'Штрафы', title: 'Оплатить несколько штрафов из реестра', desc: 'Сотрудник выбирает строки, сверяет итоговую сумму, подтверждает оплату и видит завершение обработки. Оплата демонстрационная.', filename:'fine-payment', width:1280, height:960, duration:'13 сек', portrait:false, steps:['Выбор строк в реестре', 'Сумма и реквизиты', 'Прогресс и результат'] },
+  { id: 'support', label: 'Поддержка', title: 'Принять обращение таксопарка', desc: 'Оператор поддержки видит тему и историю обращения, принимает его в работу и отвечает менеджеру таксопарка. Данные обезличены, показана ранняя версия интерфейса.', filename:'support-ui', width:1280, height:800, duration:'12 сек', portrait:false, steps:['Выбрать обращение', 'Назначить тему и взять в работу', 'Ответить менеджеру парка'] },
+];
+---
+<taxi-scenarios id="taxi-scenarios" class="not-prose taxi-scenarios" aria-label="Три сценария продукта База Такси">
+  <div class="scenario-intro"><div><p class="scenario-kicker">Интерфейс в действии</p><h2>От действия до результата</h2></div><p>Записи демонстрационных прототипов и макетов. Можно переключать сценарии и просматривать видео в полноэкранном режиме.</p></div>
+  <div role="tablist" aria-label="Сценарии" class="scenario-tabs">
+  {clips.map((clip,i)=><button type="button" id={`taxi-tab-${clip.id}`} role="tab" aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1} aria-controls={`taxi-panel-${clip.id}`} data-tab={clip.id}>{clip.label}</button>)}
+  </div>
+  {clips.map((clip,i)=><section id={`taxi-panel-${clip.id}`} role="tabpanel" tabindex="0" aria-labelledby={`taxi-tab-${clip.id}`} hidden={i!==0} class:list={['scenario-panel',clip.portrait?'scenario-portrait':'scenario-wide']} data-panel={clip.id}>
+    <div class="scenario-copy"><div class="scenario-duration">Запись прототипа · {clip.duration}</div><h3>{clip.title}</h3><p>{clip.desc}</p><ol>{clip.steps.map((step,n)=><li><span>{String(n+1).padStart(2,'0')}</span>{step}</li>)}</ol>{clip.id==='driver'&&<a href="#taxi-live-demo" class="scenario-link">Попробовать самому</a>}</div>
+    <div class="scenario-video-stage">
+      <video controls playsinline muted preload="none" width={clip.width} height={clip.height} poster={withBase(`/images/taxi-epl/behance/${clip.filename}-poster.webp`)} aria-label={clip.title} data-src={withBase(`/images/taxi-epl/behance/${clip.filename}.mp4`)} src={i===0?withBase(`/images/taxi-epl/behance/${clip.filename}.mp4`):undefined}>
+        <p>Видео недоступно. <a href={withBase(`/images/taxi-epl/behance/${clip.filename}.mp4`)}>Открыть MP4</a>.</p>
+      </video>
+      <a class="scenario-video-link" href={withBase(`/images/taxi-epl/behance/${clip.filename}.mp4`)} target="_blank" rel="noopener">Открыть видео крупно</a>
+    </div>
+  </section>)}
+</taxi-scenarios>
+<style>
+  .taxi-scenarios { display:block; scroll-margin-top:24px; }
+  .scenario-intro { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items:end; gap:24px; margin-bottom:24px; }
+  .scenario-kicker { font-size:14px; font-weight:600; color:var(--c-muted); margin-bottom:8px; }
+  .scenario-intro h2 { font-size:clamp(28px,3vw,36px); line-height:1.15; font-weight:650; letter-spacing:-.025em; max-width:20ch; text-wrap:balance; }
+  .scenario-intro > p { font-size:16px; line-height:1.5; color:var(--c-muted); }
+  .scenario-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .scenario-tabs button { font-size:15px; font-weight:600; min-height:44px; border-radius:12px; background:var(--c-surface); color:var(--c-text); border:1px solid var(--c-line); padding:10px 20px; cursor:pointer; }
+  .scenario-tabs button[aria-selected="true"] { background:var(--c-text); border-color:var(--c-text); color:var(--c-bg); }
+  .scenario-tabs button:not([aria-selected="true"]):hover { background:var(--c-surface-2); }
+  .scenario-panel { border:1px solid var(--c-line); background:var(--c-surface); border-radius:24px; overflow:hidden; display:grid; }
+  .scenario-panel[hidden] { display:none !important; }
+  .scenario-portrait { grid-template-columns:minmax(0,.85fr) minmax(0,1fr); align-items:center; }
+  .scenario-copy { padding:32px; }
+  .scenario-duration { font-size:13px; color:var(--c-muted); font-weight:500; margin-bottom:12px; }
+  .scenario-copy h3 { font-size:clamp(24px,2.4vw,32px); line-height:1.2; font-weight:650; letter-spacing:-.02em; text-wrap:balance; }
+  .scenario-copy p { margin-top:16px; font-size:16px; line-height:1.5; color:var(--c-muted); }
+  .scenario-copy ol { display:grid; gap:12px; margin-top:24px; }
+  .scenario-copy li { display:flex; align-items:baseline; gap:12px; font-size:15px; line-height:1.4; font-weight:500; }
+  .scenario-copy li span { color:var(--c-muted); font-variant-numeric:tabular-nums; font-size:13px; }
+  .scenario-link { display:inline-flex; margin-top:24px; font-size:15px; font-weight:600; color:var(--c-accent); text-decoration:underline; text-underline-offset:3px; }
+  .scenario-video-stage { background:#202020; min-width:0; display:grid; justify-items:center; align-items:center; padding:24px; }
+  .scenario-video-stage video { max-width:100%; display:block; height:auto; background:#0f0f0f; border-radius:12px; }
+  .scenario-video-link{display:block;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:12px;padding:8px;}.scenario-portrait video { width:min(100%, 300px); border-radius:22px; box-shadow:0 12px 32px rgb(0 0 0 / .32); }
+  .scenario-wide .scenario-copy { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:8px 24px; align-items:start; }
+  .scenario-wide .scenario-duration { grid-column:1/-1; margin:0; }
+  .scenario-wide h3,.scenario-wide p {grid-column:1; }
+  .scenario-wide .scenario-copy p {margin-top:0;}
+  .scenario-wide ol {grid-column:2; grid-row:2/4; margin:0;}
+  .scenario-wide video { width:100%; }
+  @media(max-width:680px){ .scenario-intro{grid-template-columns:1fr;gap:12px;margin-bottom:20px}.scenario-panel,.scenario-wide .scenario-copy{grid-template-columns:1fr;border-radius:20px}.scenario-copy{padding:20px}.scenario-wide ol{grid-column:1;grid-row:auto;margin-top:8px}.scenario-copy ol{margin-top:20px}.scenario-video-stage{padding:16px}.scenario-portrait video{width:min(100%,288px)}.scenario-tabs{gap:6px}.scenario-tabs button{padding:8px 12px;flex:1;min-width:0}.scenario-intro h2{font-size:28px} }
+</style>
+<script>
+  class TaxiScenarios extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready='true';
+      const tabs=Array.from(this.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels=Array.from(this.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const activate=(i:number,focus=false)=>{
+        tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(j===i));tab.tabIndex=j===i?0:-1;});
+        panels.forEach((panel,j)=>{const video=panel.querySelector<HTMLVideoElement>('video');panel.hidden=j!==i;if(!video)return;if(j===i&&!video.getAttribute('src')&&video.dataset.src)video.src=video.dataset.src;else if(j!==i)video.pause();});
+        if(focus)tabs[i]?.focus();
+      };
+      tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>activate(i));tab.addEventListener('keydown',(event)=>{let next:number|undefined;if(event.key==='ArrowRight')next=(i+1)%tabs.length;if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();activate(next,true);}});});
+      const io=new IntersectionObserver((entries)=>{if(entries.some(e=>!e.isIntersecting)) this.querySelectorAll('video').forEach(v=>v.pause());},{threshold:0}); io.observe(this);
+      document.addEventListener('astro:before-swap',()=>io.disconnect(),{once:true});
+    }
+  }
+  if(!customElements.get('taxi-scenarios'))customElements.define('taxi-scenarios',TaxiScenarios);
+</script>

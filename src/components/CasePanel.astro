@@ -12,6 +12,8 @@ interface Props {
 const { entry, prev, next } = Astro.props;
 const { title, company, product, type, status, accent } = entry.data;
 const home = withBase('/');
+// Более широкая зона только для кейсов с медиасценами и живыми прототипами.
+const richMedia = ['taxi-epl','kinoplan'].includes(entry.id);
 ---
 
 <div class="case-panel-root fixed inset-0 z-40" transition:animate="none">
@@ -22,7 +24,7 @@ const home = withBase('/');
     role="dialog"
     aria-modal="true"
     aria-labelledby="case-title"
-    class="case-panel absolute inset-y-0 right-0 flex w-full max-w-[880px] flex-col bg-bg shadow-[-24px_0_64px_-24px_rgb(0_0_0/0.35)] sm:rounded-l-3xl"
+    class:list={['case-panel absolute inset-y-0 right-0 flex w-full flex-col bg-bg shadow-[-24px_0_64px_-24px_rgb(0_0_0/0.35)] sm:rounded-l-3xl', richMedia ? 'case-panel-rich max-w-[1120px]' : 'max-w-[880px]']}
   >
     <div class="no-print flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-8">
       <a href={home} data-panel-close class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted hover:bg-surface-2 hover:text-text">
@@ -39,13 +41,13 @@ const home = withBase('/');
     </div>
 
     <div class="case-panel-scroll flex-1 overflow-y-auto overscroll-contain">
-      <article class="mx-auto max-w-[720px] px-5 pt-8 pb-20 sm:px-8 sm:pt-12">
+      <article class:list={['mx-auto px-5 pt-8 pb-20 sm:px-8 sm:pt-12', richMedia ? 'case-rich-article max-w-[1040px] lg:px-12 lg:pt-14' : 'max-w-[720px]']}>
         <p class="text-sm text-muted">{company} · {product}</p>
         <h1
           id="case-title"
           data-panel-title
           tabindex="-1"
-          class="mt-3 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-balance outline-none"
+          class:list={['mt-3 font-semibold text-balance outline-none', richMedia ? 'case-rich-title' : 'text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.12] tracking-[-0.02em]']}
         >
           {title}
         </h1>
@@ -54,7 +56,7 @@ const home = withBase('/');
           <span>{type}</span>
         </div>
 
-        <div class="prose-case mt-10">
+        <div class:list={['prose-case mt-10',richMedia&&'case-rich-prose']}>
           <slot />
         </div>
 
@@ -86,6 +88,16 @@ const home = withBase('/');
 </div>
 
 <style>
+  .case-panel-rich .case-panel-scroll { overflow-anchor:none; }
+  .case-rich-title { max-width:860px; font-size:clamp(2rem,4.2vw,3rem); line-height:1.16; letter-spacing:-.035em; }
+  :global(.case-rich-prose) { font-size:18px; line-height:1.6; }
+  :global(.case-rich-prose > :is(p,h2,h3,ul,ol,table,.table-wrap,details)) { max-width:740px; }
+  :global(.case-rich-prose > h2:not(.not-prose)) { font-size:clamp(1.55rem,3vw,2rem); line-height:1.25; letter-spacing:-.025em; margin-top:72px; }
+  :global(.case-rich-prose > h3:not(.not-prose)) { font-size:clamp(1.2rem,2.3vw,1.5rem); line-height:1.35; margin-top:32px; }
+  :global(.case-rich-prose > .fig), :global(.case-rich-prose > .fig-pair) { margin-top:24px; margin-bottom:24px; }
+  :global(.case-rich-prose > taxi-scenarios) { margin-top:56px; }
+  :global(.case-rich-prose > portfolio-demo) { margin-top:32px; }
+  @media(max-width:680px){ .case-rich-title{font-size:30px;line-height:1.2}.case-rich-prose{font-size:17px;} :global(.case-rich-prose > h2:not(.not-prose)){margin-top:48px; font-size:25px;} :global(.case-rich-prose > h3:not(.not-prose)){font-size:20px;margin-top:24px;} :global(.case-rich-prose > taxi-scenarios){margin-top:40px;} :global(.case-rich-prose > portfolio-demo){margin-inline:-20px;border-radius:0;border-inline:0;} }
   @media (prefers-reduced-motion: no-preference) {
     .case-panel {
       animation: panel-in 320ms var(--ease-out) both;
