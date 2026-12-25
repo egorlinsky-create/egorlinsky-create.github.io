@@ -1,0 +1,207 @@
+---
+import { withBase } from '@/lib/utils';
+const { scene } = Astro.props as { scene: 'hero'|'foundations'|'atomic'|'components'|'data' };
+const base='/images/noboring-ds/';
+const url=(name:string)=>withBase(base+name);
+const shot=(name:string)=>url('showcase/'+name+'.webp');
+const palette=[['Primary/50','#E7E8F9'],['Primary/400','#4B50D8'],['Primary/500','#1D23CD'],['Primary/900','#060728']];
+const semantic=[['Фон страницы','#FFFFFF','#0F172A'],['Текст','#1E293B','#F1F5F9'],['Действие','#1D23CD','#4B50D8'],['Граница','#CBD5E1','#334155']];
+const spacing=[4,8,12,16,24,32,40,48];
+---
+<section class:list={['nds-scene','not-prose','nds-'+scene]} aria-label={scene==='hero'?'Дизайн-система в цифрах':scene==='foundations'?'Основы дизайн-системы':scene==='atomic'?'Атомарная архитектура':scene==='components'?'Компоненты и организмы':'Таблицы и графики'}>
+{scene==='hero' && <>
+  <div class="nds-hero-top">
+    <div class="nds-hero-copy">
+      <span class="nds-kicker">Нескучные финансы · ERP</span>
+      <h2>Одна система.<br/>Десятки разделов.</h2>
+      <p>Переход от UI-kit к библиотеке с переменными, вложенными компонентами, шаблонами и правилами сборки.</p>
+      <div class="nds-tools"><span>Figma</span><span>Variables</span><span>React / Storybook</span></div>
+    </div>
+    <div class="nds-hero-art">
+      <a class="nds-art-main" href={shot('buttons')} target="_blank" rel="noopener" aria-label="Открыть матрицу кнопок крупно"><img src={shot('buttons-excerpt')} alt="Фрагмент матрицы вариантов Primary и Secondary из Noboring DS" decoding="async" /></a>
+      <div class="nds-art-card"><img src={shot('chart-line')} alt="Пример линейного графика из библиотеки" decoding="async" /></div>
+      <div class="nds-art-palette" aria-label="Примитивы палитры">{palette.map(([n,c])=><i style={'background:'+c} title={n}></i>)}</div>
+    </div>
+  </div>
+  <div class="nds-metrics">
+     <div><strong>87<span>%</span></strong><p>экземпляров из библиотеки</p><div class="nds-adoption" aria-label="87% библиотечных и 13% локальных"><b></b></div></div>
+     <div><strong>21 039</strong><p>экземпляров в макетах ERP</p></div>
+     <div><strong>80+</strong><p>компонентов в системе</p></div>
+  </div>
+  <p class="nds-note">Срез рабочего файла ERP за 21.10.2026; 76 страниц, не включая архивы. Компоненты и график на иллюстрации — из Figma.</p>
+</>}
+{scene==='foundations' && <>
+  <div class="nds-heading"><span class="nds-kicker">01 / Foundation</span><h2>У каждого значения есть назначение</h2><p>Цвет, типографика, отступы, размеры и адаптивность определены до сборки компонентов.</p></div>
+  <div class="nds-f-grid">
+    <div class="nds-unit nds-color">
+      <div class="nds-unit-head"><h3>Цветовая система</h3><span>Light / Dark</span></div>
+      <div class="nds-swatches">{palette.map(([name,color])=><div><i style={'background:'+color}></i><small>{name.split('/')[1]}</small><code>{color}</code></div>)}</div>
+      <div class="nds-semantic">
+        <div class="nds-row nds-row-head"><span>Семантическая роль</span><span>Light</span><span>Dark</span></div>
+        {semantic.map(([label,light,dark])=><div class="nds-row"><span>{label}</span><span><i style={'background:'+light}></i><code>{light}</code></span><span><i style={'background:'+dark}></i><code>{dark}</code></span></div>)}
+      </div>
+      <a href={url('palette.webp')} target="_blank" rel="noopener" class="nds-source-link">Вся палитра ↗</a>
+    </div>
+    <div class="nds-unit nds-type">
+      <div class="nds-unit-head"><h3>Типографика</h3><span>PT Root UI</span></div>
+      <div class="nds-type-top"><div><b>PT Root UI</b><span>Roboto Mono для чисел</span></div></div>
+      <a href={url('typography.webp')} target="_blank" rel="noopener" aria-label="Документация типографики в оригинальном размере"><img src={shot('typography-excerpt')} alt="Оригинальная шкала заголовков и подписей PT Root UI" loading="lazy"/></a>
+      <div class="nds-type-scale"><span>H1 <b>40/48</b></span><span>H2 <b>32/40</b></span><span>H3 <b>24/32</b></span><span>Body M <b>16/24</b></span></div>
+    </div>
+    <div class="nds-unit nds-space">
+      <div class="nds-unit-head"><h3>Ритм и скругления</h3><span>Основа 4 px</span></div>
+      <div class="nds-ruler">{spacing.map(x=><div><i style={'height:'+x+'px'}></i><small>{x}</small></div>)}</div>
+      <div class="nds-radii">{[4,8,12,16].map(x=><span><i style={'border-radius:'+x+'px'}></i><small>{x}</small></span>)}</div>
+      <p>Внутри элемента интервал меньше, между группами больше.</p>
+      <a href={url('spacing.webp')} target="_blank" rel="noopener" class="nds-source-link">Правила применения ↗</a>
+    </div>
+    <div class="nds-unit nds-responsive">
+      <div class="nds-unit-head"><h3>Адаптивные режимы</h3><span>.Responsive</span></div>
+      <div class="nds-devices"><div><i><em></em><em></em><em></em></i><b>Desktop</b><small>1280</small></div><div><i><em></em><em></em></i><b>Tablet</b><small>786</small></div><div><i><em></em></i><b>Mobile</b><small>375</small></div></div>
+      <div class="nds-mode"><span>Интервал между крупными группами</span><b>32 → 24 → 16</b></div>
+      <p>Ширины и интервалы из коллекции переменных, не пороги CSS.</p>
+    </div>
+    <div class="nds-unit nds-icons">
+      <div class="nds-unit-head"><h3>Иконки</h3><span>Global Atoms</span></div>
+      <a href={url('icons-documentation-original.webp')} target="_blank" rel="noopener" aria-label="Открыть документацию иконок"><img src={shot('icons-documentation-original-excerpt')} alt="Фрагмент исходной библиотеки иконок" loading="lazy"/></a>
+      <p>Глиф отделён от интерактивной обёртки. Меняем знак, сохраняя состояние и размеры.</p>
+      <a href={url('icons-documentation-original.webp')} target="_blank" rel="noopener" class="nds-source-link">Весь набор ↗</a>
+    </div>
+  </div>
+</>}
+{scene==='atomic' && <>
+  <div class="nds-heading"><span class="nds-kicker">02 / Atomic Design</span><h2>От атома до рабочего экрана</h2><p>Модель Брэда Фроста адаптирована к структуре библиотеки: глобальные атомы, компоненты, организмы, шаблоны и страницы.</p></div>
+  <div class="nds-ladder">
+    <div class="nds-step nds-step-a"><div><span class="nds-index">01</span><h3>Глобальные атомы</h3><p>Label, Description, Icon, Slot. Маленькие независимые части.</p></div><div class="nds-step-visual nds-mini-pair"><img src={shot('label')} alt="Атом Label из Figma" loading="lazy"/><img src={shot('description')} alt="Варианты атома Description" loading="lazy"/></div></div>
+    <div class="nds-step nds-step-b"><div><span class="nds-index">02</span><h3>Компоненты</h3><p>Input объединяет Label, .Field и Description. Внутренний .Field управляет состоянием.</p></div><div class="nds-step-visual"><a href={url('ds-v3-anatomy-proof.webp')} target="_blank" rel="noopener"><img src={url('ds-v3-anatomy-proof.webp')} alt="Анатомия поля Input и состояния" loading="lazy"/></a></div></div>
+    <div class="nds-step nds-step-c"><div><span class="nds-index">03</span><h3>Организмы</h3><p>Календарь, Drawer, таблица. Связанные компоненты с собственной логикой.</p></div><div class="nds-step-visual"><a href={shot('calendar')} target="_blank" rel="noopener"><img src={shot('calendar')} alt="Четыре варианта календаря: дата, время, месяц и год" loading="lazy"/></a></div></div>
+    <div class="nds-step nds-step-d"><div><span class="nds-index">04</span><h3>Шаблоны</h3><p>Повторяемый каркас приложения, навигация, зона содержимого и слоты.</p></div><div class="nds-step-visual"><a href={shot('layout')} target="_blank" rel="noopener"><img src={shot('layout')} alt="Шаблон Layout: навигация и пустой слот содержимого" loading="lazy"/></a></div></div>
+    <div class="nds-step nds-step-e"><div><span class="nds-index">05</span><h3>Страницы</h3><p>Конкретный продуктовый сценарий и реальные состояния. Например, выбор периода в журнале встреч.</p><a href={withBase('/cases/nf-ux-tests')} class="nds-source-link">Как это проверялось ↗</a></div><div class="nds-step-visual"><a href={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} target="_blank" rel="noopener"><img src={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} alt="Обезличенный выбор периода в проверенном прототипе встреч и задач" loading="lazy"/></a></div></div>
+  </div>
+  <p class="nds-note">Примеры разных уровней из библиотечного файла и обезличенного прототипа. Токены Foundation задают свойства на каждом уровне, а не являются отдельной группой экранов.</p>
+</>}
+{scene==='components' && <>
+ <div class="nds-heading"><span class="nds-kicker">03 / UI Library</span><h2>Комплект для повседневной работы</h2><p>Варианты, состояния и вложенные элементы вместо сотен самостоятельных макетов.</p></div>
+ <div class="nds-gallery">
+   <div class="nds-unit nds-wide"><div class="nds-unit-head"><h3>Button</h3><span>Тип · состояние · иконка · размер</span></div><a href={shot('buttons')} target="_blank" rel="noopener"><img src={shot('buttons')} alt="Матрица вариантов Button из библиотеки" loading="lazy"/></a><p>Три размера и шесть типов: разные комбинации из одного component set. <a class="nds-source-link" href={shot('buttons')} target="_blank" rel="noopener">Открыть крупно ↗</a></p></div>
+   <div class="nds-unit nds-input"><div class="nds-unit-head"><h3>Поля и выбор</h3><span>Input / MultiSelect</span></div><a href={url('08-select-composition.webp')} target="_blank" rel="noopener"><img src={url('08-select-composition.webp')} alt="Общая основа Select и MultiSelect" loading="lazy"/></a><p>Вложенный элемент меняет состояние, внешний компонент сохраняет структуру.</p></div>
+   <div class="nds-unit nds-drawer"><div class="nds-unit-head"><h3>Drawer</h3><span>Слот содержимого</span></div><a href={shot('drawer-base')} target="_blank" rel="noopener"><img src={shot('drawer-base')} alt="Базовый Drawer с пустым слотом и кнопками" loading="lazy"/></a><p>Каркас с заголовком, прокруткой и действиями. Контент добавляется отдельным компонентом.</p></div>
+   <div class="nds-unit nds-wide"><div class="nds-unit-head"><h3>Календарь</h3><span>Date-Picker</span></div><a href={shot('calendar')} target="_blank" rel="noopener"><img src={shot('calendar')} alt="Календарь: день, время, месяц и год" loading="lazy"/></a><p>Разные уровни выбора внутри общего организма.</p></div>
+   <div class="nds-unit nds-wide"><div class="nds-unit-head"><h3>Статусы</h3><span>Chips</span></div><a href={url('ds-chips-states.webp')} target="_blank" rel="noopener"><img src={url('ds-chips-states.webp')} alt="Реальные состояния и типы Chips" loading="lazy"/></a><p>Состояние и цветовая роль разделены; контраст новой версии 9,9:1–13,4:1.</p></div>
+ </div>
+</>}
+{scene==='data' && <>
+ <div class="nds-heading"><span class="nds-kicker">04 / Data-heavy ERP</span><h2>Таблицы и графики — не исключение из системы</h2><p>Общие правила ячеек и визуализации помогают собирать реестры и финансовую аналитику.</p></div>
+ <div class="nds-gallery nds-data-grid">
+   <div class="nds-unit nds-wide"><div class="nds-unit-head"><h3>Шаблон таблицы</h3><span>Группы · план / факт</span></div><a href={shot('table-example')} target="_blank" rel="noopener"><img src={shot('table-example')} alt="Шаблон таблицы из Figma с условными группами и значениями" loading="lazy"/></a><p>Заголовки, строки и ячейки собраны из компонентов. Демонстрационные строки из библиотечного шаблона.</p></div>
+   <div class="nds-unit"><div class="nds-unit-head"><h3>Состояния ячейки</h3><span>Cell</span></div><a href={shot('cells')} target="_blank" rel="noopener"><img src={shot('cells')} alt="Состояния текстовой ячейки: наведение, редактирование, ошибка" loading="lazy"/></a><p>Отображение прав, фокуса и ошибок согласовано в отдельном гайде.</p></div>
+   <div class="nds-unit"><div class="nds-unit-head"><h3>Типы графиков</h3><span>Chart Card</span></div><a href={shot('chart-types')} target="_blank" rel="noopener"><img src={shot('chart-types')} alt="Варианты карточек с числом, диаграммой, графиком и таблицей" loading="lazy"/></a><p>Карточки различаются содержанием, а структура и поведение общие.</p></div>
+   <div class="nds-unit nds-wide"><div class="nds-unit-head"><h3>Шаблон линейного графика</h3><span>Демо-данные</span></div><div class="nds-chart-row"><img src={shot('chart-line')} alt="Линейный график из Figma" loading="lazy"/><div><b>Общее тело графика</b><p>Точки, линии, оси, подписи и легенда собираются из вложенных элементов. Тип графика и набор данных меняются независимо от карточки.</p></div></div></div>
+ </div>
+</>}
+</section>
+<style>
+.nds-scene { --n-ink:#11182b;--n-muted:#4f5c70;--n-paper:#f0f2f7;--n-line:#dce1ea;--n-brand:#1d23cd;display:block;margin:40px 0;color:var(--n-ink);font-size:15px;line-height:1.55;border-radius:26px;background:var(--n-paper);padding:clamp(18px,4vw,36px);min-width:0;overflow:hidden;text-align:left; }
+.nds-scene *{box-sizing:border-box}
+.nds-scene :is(h2,h3,p){margin:0;color:inherit}
+.nds-scene h2{font-size:clamp(26px,4.1vw,43px);line-height:1.08;letter-spacing:-.04em;font-weight:650;}
+.nds-scene h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;font-weight:650;}
+.nds-scene p{color:var(--n-muted);line-height:1.55;}
+.nds-kicker{display:inline-block;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.065em;text-transform:uppercase;color:var(--n-muted);margin-bottom:13px;}
+.nds-heading{max-width:740px;margin-bottom:30px}
+.nds-heading p{max-width:590px;margin-top:12px;font-size:16px;}
+.nds-hero{background:#e8eaf5;padding:0;}
+.nds-hero-top{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:22px;align-items:center;padding:clamp(22px,4vw,42px);}
+.nds-hero-copy p{margin-top:16px;font-size:16px}
+.nds-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.nds-tools span{background:white;border:1px solid #d6dbea;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap;}
+.nds-hero-art{position:relative;min-height:290px;isolation:isolate;display:grid;align-content:center;justify-items:end}
+.nds-hero-art:before{content:'';position:absolute;inset:5% -5% -7% 3%;background:radial-gradient(ellipse closest-side at center,#fff9,transparent);z-index:-1;}
+.nds-art-main{width:90%;display:block;position:relative;background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 12px 30px #22244c24;padding:10px;transform:rotate(-4deg);margin-right:8%;}
+.nds-art-main img{width:100%;height:auto;object-fit:contain;display:block;}
+.nds-art-card{position:relative;display:block;width:60%;background:white;padding:13px;border-radius:13px;box-shadow:0 12px 36px #272a5926;margin-top:0;transform:rotate(3deg)}
+.nds-art-card img{width:100%;height:auto;display:block}
+.nds-art-palette{position:absolute;bottom:2%;left:0;padding:7px;background:white;border-radius:9px;display:flex;box-shadow:0 6px 20px #272a591c;transform:rotate(-5deg);gap:3px}
+.nds-art-palette i{width:28px;height:28px;border-radius:5px;display:block;}
+.nds-metrics{display:grid;grid-template-columns:1.1fr 1fr .75fr;background:#fff;margin:0 12px;padding:24px clamp(18px,3vw,30px);gap:24px;border-radius:18px}
+.nds-metrics div{min-width:0}
+.nds-metrics strong{font-size:clamp(35px,5vw,51px);line-height:1.05;letter-spacing:-.055em;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nds-metrics strong span{font-size:.7em}
+.nds-metrics p{font-size:14px;margin-top:9px}
+.nds-adoption{width:100%;height:8px;overflow:hidden;background:#e7e8f9;border-radius:5px;margin-top:14px}
+.nds-adoption b{display:block;width:87%;height:100%;background:#1d23cd}
+.nds-note{font-size:12px!important;margin-top:18px!important;color:var(--n-muted);}
+.nds-hero>.nds-note{padding:0 24px 20px;margin-top:12px!important;}
+.nds-f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nds-unit{background:#fff;border:1px solid var(--n-line);border-radius:18px;min-width:0;padding:clamp(14px,2.4vw,24px);overflow:hidden;}
+.nds-unit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.nds-unit-head>span{font-size:12px;color:var(--n-muted);}
+.nds-unit img,.nds-step-visual img{display:block;width:100%;height:auto;object-fit:contain;min-width:0;}
+.nds-unit a:not(.nds-source-link){display:block;border-radius:8px;overflow:hidden;outline-offset:3px;}
+.nds-unit p{font-size:13px;margin-top:13px;}
+.nds-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nds-swatches>div{display:grid;gap:4px;min-width:0;}
+.nds-swatches i{width:100%;height:58px;border-radius:7px;display:block;border:1px solid #0000000c;}
+.nds-swatches small{font-size:12px;font-weight:650;}
+.nds-swatches code{color:var(--n-muted);font-size:10px;font-family:monospace}
+.nds-semantic{display:grid;gap:8px;margin-top:20px}
+.nds-row{display:grid;grid-template-columns:1fr .85fr .85fr;gap:8px;align-items:center;font-size:12px;min-width:0}
+.nds-row>span:not(:first-child){display:flex;gap:5px;align-items:center;min-width:0}
+.nds-row i{width:12px;height:12px;flex:none;border:1px solid #0002;border-radius:3px;}
+.nds-row code{font-size:10px;white-space:nowrap}
+.nds-row-head{color:var(--n-muted);border-bottom:1px solid var(--n-line);padding-bottom:7px;}
+.nds-source-link{font-size:13px;color:var(--n-brand);display:inline-block;margin-top:12px;text-decoration:none;font-weight:600}
+.nds-source-link:hover{text-decoration:underline}
+.nds-type-top{display:flex;align-items:center;gap:17px;margin-bottom:16px;}
+.nds-type-top>strong{font-size:58px;line-height:1;letter-spacing:-.08em;}
+.nds-type-top>div{display:grid;gap:3px;line-height:1.25;font-size:16px}
+.nds-type-top span{font-size:12px;color:var(--n-muted);}
+.nds-type img{border:1px solid var(--n-line);border-radius:6px;}
+.nds-type-scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.nds-type-scale span{display:flex;justify-content:space-between;gap:4px;border-radius:5px;padding:5px 8px;background:#f4f6fb;font-size:11px}
+.nds-ruler{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:82px;padding-bottom:8px;}
+.nds-ruler>div{flex:1;display:grid;justify-items:center;gap:6px}
+.nds-ruler i{background:#b4b6f0;width:100%;max-width:30px;border-radius:3px 3px 0 0}
+.nds-unit small{color:var(--n-muted)}
+.nds-radii{display:flex;justify-content:space-between;gap:8px;padding-top:12px;}
+.nds-radii>span{display:grid;justify-items:center;gap:6px}
+.nds-radii i{display:block;width:46px;height:38px;border:1.5px solid var(--n-brand);background:#f3f4fd}
+.nds-devices{display:flex;gap:12px;align-items:end;justify-content:space-between}
+.nds-devices>div{display:grid;justify-items:center;gap:6px;min-width:0;flex:1}
+.nds-devices i{display:flex;align-items:stretch;gap:3px;width:100%;max-width:105px;height:72px;border:1px solid #9fa8bf;border-radius:5px;padding:5px;background:white;}
+.nds-devices>div:nth-child(2) i{width:76%;height:63px}
+.nds-devices>div:nth-child(3) i{width:40%;min-width:34px;height:56px}
+.nds-devices em{flex:1;background:#e4e6f4;border-radius:2px;}
+.nds-devices b{font-size:12px}
+.nds-devices small{font-size:11px}
+.nds-mode{margin-top:17px;border-radius:8px;padding:10px;background:#f2f4fb;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.nds-mode b{color:var(--n-brand);white-space:nowrap;}
+.nds-icons{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.7fr;gap:0 24px;align-items:start}
+.nds-icons>.nds-unit-head{grid-column:1}
+.nds-icons>a:not(.nds-source-link){grid-column:2;grid-row:1/4;max-width:100%;align-self:center;}
+.nds-icons img{max-height:230px;object-fit:contain;}
+.nds-icons p{grid-column:1;margin-top:0;}
+.nds-icons>.nds-source-link{grid-column:1}
+.nds-ladder{display:grid;gap:12px}
+.nds-step{position:relative;display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:22px;padding:20px;background:#fff;border:1px solid var(--n-line);border-radius:18px;min-width:0;}
+.nds-step:not(:last-child):after{content:'↓';display:grid;place-items:center;z-index:2;position:absolute;left:34px;bottom:-20px;width:28px;height:28px;background:#e7e8f9;color:#1d23cd;line-height:1;border:3px solid var(--n-paper);border-radius:50%;font-weight:650}
+.nds-index{font-family:monospace;font-size:12px;color:var(--n-brand);display:block;margin-bottom:9px}
+.nds-step h3{font-size:20px}
+.nds-step p{font-size:14px;margin-top:8px}
+.nds-step-visual{min-width:0;display:grid;justify-items:center;background:#f7f8fb;border-radius:9px;padding:9px;overflow:hidden}
+.nds-step-visual img{max-height:290px;object-fit:contain}
+.nds-mini-pair{grid-template-columns:.75fr 1.25fr;align-items:center;gap:8px}
+.nds-mini-pair img{max-height:160px;}
+.nds-step-d .nds-step-visual img{max-height:210px}
+.nds-step-e .nds-step-visual img{max-height:290px}
+.nds-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nds-wide{grid-column:1/-1;}
+.nds-gallery .nds-input img{max-height:330px;object-fit:contain}
+.nds-gallery .nds-drawer img{max-height:330px;object-fit:contain;}
+.nds-data-grid .nds-unit img{max-height:330px;object-fit:contain;}
+.nds-chart-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:center}
+.nds-chart-row b{font-size:17px}
+@media (max-width:700px){.nds-scene{padding:18px;border-radius:20px;margin:32px 0}.nds-hero{padding:0}.nds-hero-top{grid-template-columns:1fr;padding:22px;gap:10px}.nds-hero-art{min-height:230px}.nds-metrics{gap:12px;grid-template-columns:1fr 1fr;margin:0 8px;padding:16px}.nds-metrics>div:first-child{grid-column:1/-1}.nds-metrics strong{font-size:40px}.nds-metrics p{font-size:12px}.nds-f-grid,.nds-gallery{grid-template-columns:1fr}.nds-icons{display:block}.nds-icons p{margin-top:12px}.nds-icons>a:not(.nds-source-link){margin-top:10px}.nds-step{grid-template-columns:1fr;gap:12px;padding:15px}.nds-step:not(:last-child):after{left:18px}.nds-chart-row{grid-template-columns:1fr}.nds-row{font-size:11px;gap:4px}.nds-row code{font-size:10px}.nds-row i{width:11px;height:11px}.nds-swatches code{font-size:9px}.nds-type-top>strong{font-size:48px}.nds-heading{margin-bottom:20px}}
+@media(max-width:360px){.nds-scene:not(.nds-hero){padding:12px}.nds-unit{padding:13px}.nds-metrics strong{font-size:34px}.nds-radii i{width:36px}.nds-row{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.nds-scene *{scroll-behavior:auto!important;}}
+</style>

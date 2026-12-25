@@ -13,7 +13,7 @@ const { entry, prev, next } = Astro.props;
 const { title, company, product, type, status, accent } = entry.data;
 const home = withBase('/');
 // Более широкая зона только для кейсов с медиасценами и живыми прототипами.
-const richMedia = ['taxi-epl','kinoplan'].includes(entry.id);
+const richMedia = ['taxi-epl','kinoplan','noboring-ds'].includes(entry.id);
 ---
 
 <div class="case-panel-root fixed inset-0 z-40" transition:animate="none">
