@@ -9,11 +9,12 @@ import CityHero from './CityHero.astro';
 import Inspect from './Inspect.astro';
 import CommandMenu from './CommandMenu.astro';
 import { withBase } from '@/lib/utils';
+import '../styles/color-edition.css';
 
 const cases = (await getCollection('cases', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 // Крупная карточка — первый кейс по порядку (order: 0)
 const leadId = 'taxi-epl';
-const selected = ['taxi-epl','noboring-ds','nf-ux-tests','erp-meetings','kinoplan','research-appeals','selection'];
+const selected = ['taxi-epl','noboring-ds','nf-ux-tests','kinoplan','erp-meetings','research-appeals','selection'];
 const orderedCases = [...cases].sort((a,b)=>selected.indexOf(a.id)-selected.indexOf(b.id));
 
 const craftAll = [
@@ -107,13 +108,12 @@ const timeline = [
   { year: '2025', place: 'База Такси', text: 'С октября — приложение водителя и админка: электронный путевой лист вместо ручной выписки, договор по SMS.', proof: { slug: 'taxi-epl', label: 'Кейс ЭПЛ' } },
   { year: '2026', place: 'НФ и База Такси', text: 'Прототипы в агентах Claude и Codex: кабинеты оператора и таксопарка, кабинет клиента. 87% экземпляров в макетах ERP — из библиотеки.' },
 ];
-const casesTotal = cases.length;
 
 const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', 'Claude Code', 'Codex', 'React + Tailwind', 'Notion'];
 
 ---
 
-<div class="portfolio-shell mx-auto w-full px-5 sm:px-8" transition:animate="none">
+<div class="color-home mx-auto w-full px-4 sm:px-8" transition:animate="none">
   <header class="no-print relative z-10 flex items-center justify-between py-6">
     <a
       href={import.meta.env.BASE_URL}
@@ -135,17 +135,17 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
 
   <main id="main">
     <!-- Интро: эксперимент с архитектурным макетом, ниже исходная структура -->
-    <section class="editorial-hero relative isolate grid items-center">
+    <section class="color-hero relative isolate grid items-center">
       <div>
-        <p class="editorial-author"><img src={withBase('/images/home/portrait.webp')} width="44" height="44" alt=""/> {site.name}</p>
+        <p class="color-name text-xl font-medium tracking-tight sm:text-2xl">{site.name}</p>
         <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <span>{site.city}</span>
           <span class="inline-flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-st-green" aria-hidden="true"></span>Открыт к предложениям</span>
         </p>
-        <h1 class="editorial-display">
-          Продуктовый<br class="hidden sm:block" /> дизайнер
+        <h1>
+          Продуктовый<br />дизайнер<span class="color-period">.</span>
         </h1>
-        <p class="mt-4 sm:mt-6 max-w-lg text-[clamp(1.16rem,1.8vw,1.4rem)] leading-[1.43] text-text font-medium text-pretty">
+        <p class="color-intro mt-4 sm:mt-6 max-w-lg text-[clamp(1.16rem,1.8vw,1.4rem)] leading-[1.43] text-text font-medium text-pretty">
           Из сложных процессов — в&nbsp;понятные интерфейсы.
         </p>
         <p class="mt-3 sm:mt-4 max-w-lg text-base sm:text-lg leading-relaxed text-muted text-pretty">
@@ -166,10 +166,10 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
     </section>
 
     <!-- Кейсы -->
-    <section id="cases" class="editorial-section scroll-mt-8">
+    <section id="cases" class="color-section scroll-mt-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 class="editorial-section-title">Избранные проекты<span class="editorial-count">07</span></h2>
-        <p class="max-w-md text-[15px] text-muted">
+        <h2 class="editorial-section-title">Избранные проекты</h2>
+        <p class="color-section-note max-w-md text-[15px] text-muted">
           Продуктовые решения, исследования и системы. В каждом кейсе — мой вклад, решения и их статус.
         </p>
       </div>
@@ -179,7 +179,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
             Кейсов пока нет. Добавь файл в src/content/cases — карточка появится здесь.
           </p>
         ) : (
-          <div class="case-grid mt-10">
+          <div class="case-grid color-grid mt-10">
             {orderedCases.map((entry, index) => (
               <CaseCard entry={entry} index={index} lead={entry.id === leadId} />
             ))}
@@ -190,7 +190,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
 
 
     <!-- Лаборатория: реальные демонстрации из кейсов, не дополнительные выдуманные проекты. -->
-    <section id="playground" class="editorial-section laboratory scroll-mt-8">
+    <section id="playground" class="color-section laboratory scroll-mt-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h2 class="editorial-section-title">Лаборатория</h2>
         <p class="max-w-md text-muted">Работающие прототипы и небольшие детали, которые лучше увидеть в движении.</p>
@@ -203,7 +203,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
     </section>
 
     <!-- Принципы -->
-    <section id="principles" class="editorial-section scroll-mt-8">
+    <section id="principles" class="color-section scroll-mt-8">
       <h2 class="max-w-3xl text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">
         Интерфейс объясняет, что происходит и что делать дальше
       </h2>
@@ -219,7 +219,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
     </section>
 
     <!-- Что умею -->
-    <section id="skills" class="editorial-section scroll-mt-8">
+    <section id="skills" class="color-section scroll-mt-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h2 class="editorial-section-title">Что умею</h2>
         <p class="max-w-md text-[15px] text-muted">У каждого навыка — кейс, где его видно в работе</p>
@@ -249,7 +249,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
 
     <!-- Интерфейс крупно -->
     {(craft.length > 0 || craftWide) && (
-    <section class="editorial-section">
+    <section class="color-section">
       <h2 class="editorial-section-title">Интерфейс крупно</h2>
       <p class="mt-3 max-w-2xl text-[15px] text-muted">
         Плотные B2B-экраны держатся на деталях: иерархия, состояния, подсказки в нужный момент. Фрагменты реальных макетов из кейсов, данные
@@ -269,7 +269,7 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
     )}
 
     <!-- Как работаю -->
-    <section id="process" class="editorial-section scroll-mt-8">
+    <section id="process" class="color-section scroll-mt-8">
       <h2 class="editorial-section-title">Как проверяю решения до разработки</h2>
       <p class="mt-3 max-w-3xl text-[15px] text-muted text-pretty">
         Прототипы собираю в агентах Claude и Codex на компонентах дизайн-системы: в них работает ввод данных и не ломаются связки, как в Figma-прототипах.
@@ -355,10 +355,27 @@ const tools = ['Figma: variables, плагины, API', 'FigJam', 'Storybook', '
     </section>
   </main>
 
-  <!-- Контакты -->
-  <footer class="editorial-footer no-print" id="contact">
-    <div><p class="text-muted text-sm">Открыт к новым продуктовым задачам</p><h2>Давайте<br/>знакомиться.</h2><a href={site.telegram} target="_blank" rel="noopener" class="editorial-contact">Написать в Telegram</a></div>
-    <div class="footer-details"><p>{site.name}<br/>{site.city}</p><nav aria-label="Контакты"><a href={site.telegram} target="_blank" rel="noopener">Telegram {site.telegramHandle}</a><a href={site.github} target="_blank" rel="noopener">GitHub</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></nav><p class="text-muted text-sm">Сайт собран на Astro в Claude Code и Codex.<br/>Данные в макетах демонстрационные.</p></div>
+  <footer class="color-footer no-print" id="contacts" aria-labelledby="contact-title">
+    <span id="contact"></span>
+    <div class="color-contact-panel">
+      <div>
+        <p class="color-contact-status"><span aria-hidden="true"></span>Открыт к предложениям</p>
+        <h2 id="contact-title">Давайте поговорим<br class="contact-break" /> о продукте<span>.</span></h2>
+      </div>
+      <div class="color-contact-info">
+        <p class="color-contact-name">{site.name}</p>
+        <p>{site.role} · {site.city}</p>
+        <p class="color-contact-detail">Если вам нужен дизайнер сложных интерфейсов, дизайн-систем или продуктовых сценариев, напишите мне.</p>
+        <div class="color-contact-actions">
+          <a class="color-contact-primary" href={site.telegram} target="_blank" rel="noopener noreferrer">Telegram {site.telegramHandle}</a>
+          <a class="color-contact-secondary" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="color-footer-meta">
+      <p>Портфолио · 2026 · <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <p>Данные в макетах демонстрационные</p>
+    </div>
   </footer>
 </div>
 <script>
