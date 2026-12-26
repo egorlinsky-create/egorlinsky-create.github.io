@@ -1,18 +1,44 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 import StatusChip from './StatusChip.astro';
-import EditorialCaseScene from './EditorialCaseScene.astro';
+import CaseCover from './CaseCover';
 import { withBase } from '@/lib/utils';
-interface Props {entry:CollectionEntry<'cases'>;index:number;lead?:boolean;}
-const {entry,index,lead=false}=Astro.props;
-const {cardTitle,summary,company,type,status,accent,cover}=entry.data;
-const href=withBase(`/cases/${entry.id}`);
+interface Props {entry: CollectionEntry<'cases'>; index: number; lead?: boolean}
+const { entry, index } = Astro.props;
+const { cardTitle, summary, company, type, status, accent, cover, metric, metricLabel } = entry.data;
+const id = entry.id;
+const hasCover = cover ? fs.existsSync(path.join(process.cwd(), 'public', cover)) : false;
+const visual = id === 'taxi-epl' ? '/images/taxi-epl/behance/hero-scene.webp' : cover;
+const full = index < 4;
 ---
-<a href={href} data-case-link={entry.id} class:list={['editorial-card group',lead&&'editorial-card-lead']}>
- <EditorialCaseScene slug={entry.id} cover={cover} eager={index===0}/>
- <div class="editorial-card-text">
-  <div class="editorial-card-meta"><span>{company} · {type}</span><StatusChip label={status} tone={accent}/></div>
-  <div class="editorial-card-heading"><h3>{cardTitle}</h3><span class="editorial-card-open" aria-label="Открыть кейс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg></span></div>
-  <p>{summary}</p>
- </div>
+<a href={withBase(`/cases/${id}`)} data-case-link={id} class:list={['color-case group', full && 'color-case--wide', full && index % 2 === 1 && 'color-case--reverse']} data-project={id}>
+  <div class="color-art">
+    {id === 'noboring-ds' ? (
+      <div class="ds-art">
+        <div class="ds-art-title"><strong>Noboring<br/>Design System</strong></div>
+        <img class="ds-palette" src={withBase('/images/noboring-ds/palette.webp')} alt="Палитра и токены Noboring" loading="lazy" decoding="async" />
+        <img class="ds-anatomy" src={withBase('/images/noboring-ds/ds-v3-anatomy-proof.webp')} alt="Устройство компонента Input" loading="lazy" decoding="async" />
+      </div>
+    ) : id === 'kinoplan' ? (
+      <div class="cinema-art">
+        <img class="cinema-desktop" src={withBase('/images/kinoplan/seats-desktop.webp')} alt="Выбор места в кинотеатре на компьютере" loading="lazy" decoding="async" />
+        <img class="cinema-mobile" src={withBase('/images/kinoplan/seats-mobile.webp')} alt="Выбор места на телефоне" loading="lazy" decoding="async" />
+      </div>
+    ) : hasCover ? (
+      <img class="color-cover" src={withBase(visual!)} alt={`Макеты проекта «${cardTitle}»`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+    ) : (
+      <CaseCover slug={id} metric={metric} metricLabel={metricLabel} />
+    )}
+  </div>
+  <div class="color-case-body">
+    <div class="color-case-meta"><span>{company}</span> <span>{type}</span></div>
+    <h3>{cardTitle}</h3>
+    <p>{summary}</p>
+    <div class="color-case-bottom">
+      <StatusChip label={status} tone={accent} />
+      <span class="color-case-open">Открыть кейс</span>
+    </div>
+  </div>
 </a>
