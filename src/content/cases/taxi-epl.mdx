@@ -24,6 +24,7 @@ import EplDriverStates from '@/prototypes/EplDriverStates';
 import TaxiStoryBanner from '@/components/case/TaxiStoryBanner.astro';
 import TaxiScenarioGallery from '@/components/case/TaxiScenarioGallery.astro';
 import TaxiProcessMap from '@/components/case/TaxiProcessMap.astro';
+import TaxiRegistrationComparison from '@/components/case/TaxiRegistrationComparison.astro';
 
 <TaxiStoryBanner />
 
@@ -56,7 +57,15 @@ import TaxiProcessMap from '@/components/case/TaxiProcessMap.astro';
 | Интервью и статусные модели | Состояние проектируется вместе с причиной, доступным действием и условием перехода |
 | Сравнение конкурентов (Сити Драйв, Яндекс Драйв) | Регистрация через чат: документы по очереди, инструкции рядом с ответами |
 
-<Figure src="/images/taxi-epl/taxi-registration-chatbot.webp" caption="**Регистрация через чат:** документы по очереди, инструкция рядом с ответом" />
+### После первых тестов: разделил регистрацию и поддержку
+
+Первую версию чат-бота запустили и проверили на 10 водителях. Выяснилось, что после обращения за помощью водителям не было понятно, как вернуться к регистрации: сбор документов и переписка с менеджером шли в одном чате.
+
+Повторно изучили референсы и разделили сценарии на две вкладки в едином интерфейсе. В **«Регистрации»** бот пошагово запрашивает документы и сообщает результат распознавания. В **«Поддержке»** водитель задаёт вопросы менеджеру, не смешивая их с документами. Это решение сохраняет доступ к обоим контекстам без поиска нужного сообщения в общей переписке.
+
+<TaxiRegistrationComparison />
+
+*Основание решения: первые 10 водителей и повторный анализ референсов. Количественный повторный замер именно этого изменения не зафиксирован.*
 
 ## Один объект, два интерфейса
 
@@ -110,7 +119,7 @@ import TaxiProcessMap from '@/components/case/TaxiProcessMap.astro';
 
 <Figure src="/images/taxi-epl/rent-registry.webp" caption="**Реестр договоров аренды** в админке. Данные демонстрационные" />
 
-## После запуска: два изменения по реальной работе
+## После запуска: другие изменения по реальной работе
 
 ### Менеджеры держали в CRM несколько карточек — перенёс это во вкладки
 
