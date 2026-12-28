@@ -1,0 +1,104 @@
+---
+interface Head {depth:number;slug:string;text:string}
+const {headings=[]}=Astro.props as {headings:Head[]};
+const head=(prefix:string)=>headings.find(h=>h.text.startsWith(prefix));
+const link=(prefix:string,label:string)=>({id:head(prefix)?.slug??'',label,title:head(prefix)?.text??label});
+const section=(id:string,label:string)=>({id,label,title:label});
+const groups=[
+ {name:'Основы',description:'Ценность, язык и токены',links:[link('Команде требовались','Зачем система'),section('ds-foundations','Цвет и типографика'),link('Токены:','Архитектура токенов')]},
+ {name:'Компоненты',description:'Атомы, сборка, слоты',links:[link('Атомы и слоты','Атомы и слоты'),section('ds-components','Примеры компонентов')]},
+ {name:'Организмы',description:'Общие составные элементы',links:[section('ds-organisms','Календарь и Drawer'),link('Таблицы собираются','Таблицы и ячейки')]},
+ {name:'Шаблоны',description:'Каркас и страницы',links:[section('ds-templates','Каркас и шаблоны'),section('ds-pages','Страницы ERP')]},
+ {name:'Применение',description:'Правила, реализация и эффект',links:[link('Документация задаёт','Документация'),link('Доступность статусов','Доступность'),link('От Figma','Storybook'),link('Изменения начинаются','Развитие системы'),link('Что изменилось','Результат'),link('Следующий шаг','Следующий шаг')]}
+].map(g=>({...g,links:g.links.filter(l=>l.id)}));
+---
+<ds-case-navigation class="ds-case-navigation no-print" aria-label="Быстрая навигация дизайн-системы">
+  <details class="ds-nav-shell">
+    <summary class="ds-nav-summary"><span><small>В этом кейсе</small><strong data-mobile-current>Основы</strong></span><span class="ds-nav-open" aria-hidden="true">Разделы <i></i></span></summary>
+    <div class="ds-nav-content">
+      <div class="ds-nav-label"><span>Архитектура дизайн-системы</span><span data-nav-label>01 / Основы</span></div>
+      <div class="ds-nav-groups" role="group" aria-label="Уровни дизайн-системы">
+       {groups.map((g,i)=><button type="button" aria-pressed={i===0?'true':'false'} data-group={i} title={g.description}><span>{String(i+1).padStart(2,'0')}</span>{g.name}</button>)}
+      </div>
+      {groups.map((g,i)=><div class="ds-nav-links" data-links={i} hidden={i!==0} aria-label={g.name}>
+        {g.links.map(l=><a href={'#'+l.id} data-target={l.id} data-g={i} title={l.title}>{l.label}</a>)}
+      </div>)}
+    </div>
+  </details>
+</ds-case-navigation>
+<style>
+ ds-case-navigation{display:block;position:sticky;top:0;z-index:5;background:var(--c-bg);margin:0 0 34px;border-block:1px solid var(--c-line);}
+ .ds-nav-shell>summary{display:none;}
+ .ds-nav-content{padding:14px 0 12px;}
+ .ds-nav-label{display:flex;justify-content:space-between;align-items:center;color:var(--c-muted);font:500 11px/1.5 var(--font-mono);gap:10px;margin-bottom:8px;}
+ .ds-nav-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
+ .ds-nav-groups button{cursor:pointer;min-height:44px;background:transparent;border:0;border-bottom:2px solid transparent;text-align:left;color:var(--c-muted);font-size:14px;font-weight:600;white-space:normal;padding:5px 8px;display:flex;align-items:center;gap:8px;line-height:1.2}
+ .ds-nav-groups button span{font:500 10px var(--font-mono)}
+ .ds-nav-groups button[aria-pressed="true"]{color:var(--c-text);border-color:var(--c-accent);}
+ .ds-nav-groups button[data-current="true"] span{color:var(--c-accent)}
+ .ds-nav-links{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;padding:0 8px;}
+ .ds-nav-links[hidden]{display:none}
+ .ds-nav-links a{font-size:13px;font-weight:500;line-height:1.5;color:var(--c-muted);text-decoration:none;padding:5px 0;overflow-wrap:anywhere;}
+ .ds-nav-links a[aria-current="location"]{color:var(--c-text);text-decoration:underline;text-decoration-color:var(--c-accent);text-underline-offset:5px;}
+ .ds-nav-links a:hover{color:var(--c-text)}
+ .ds-nav-groups button:focus-visible,.ds-nav-links a:focus-visible,.ds-nav-summary:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px;}
+ @media(min-width:681px){.ds-nav-shell:not([open]) .ds-nav-content{display:block;}.ds-nav-shell{display:block;}}
+ @media(max-width:680px){
+  ds-case-navigation{margin:0 0 26px;}
+  .ds-nav-shell>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;padding:12px 0;list-style:none;}
+  .ds-nav-summary::-webkit-details-marker{display:none}
+  .ds-nav-summary>span:first-child{display:grid;gap:3px;min-width:0}
+  .ds-nav-summary small{font:500 10px var(--font-mono);color:var(--c-muted);}
+  .ds-nav-summary strong{font-size:15px;line-height:1.22;color:var(--c-text);font-weight:650;}
+  .ds-nav-open{font-size:13px;color:var(--c-muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .ds-nav-open i{display:block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+  .ds-nav-shell[open] .ds-nav-open i{transform:rotate(225deg);margin-top:4px}
+  .ds-nav-label{display:none}
+  .ds-nav-content{padding:0 0 16px}
+  .ds-nav-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .ds-nav-groups button{font-size:12px;gap:5px;padding:6px;border:1px solid var(--c-line);border-radius:8px}
+  .ds-nav-groups button:last-child{grid-column:span 2} .ds-nav-groups button[aria-pressed="true"]{border:1px solid var(--c-accent)}
+  .ds-nav-links{margin-top:8px;gap:2px 12px;padding:0}
+  .ds-nav-links a{font-size:13px;min-height:36px;display:flex;align-items:center}
+ }
+</style>
+<script>
+ class DSCaseNavigation extends HTMLElement {
+  private onCleanup?:()=>void;
+  connectedCallback(){
+   if(this.onCleanup)return;
+   const panel=this.closest<HTMLElement>('.case-panel-scroll'), shell=this.querySelector<HTMLDetailsElement>('details');
+   const btns=[...this.querySelectorAll<HTMLButtonElement>('[data-group]')], links=[...this.querySelectorAll<HTMLAnchorElement>('[data-target]')], linkGroups=[...this.querySelectorAll<HTMLElement>('[data-links]')];
+   const display=this.querySelector<HTMLElement>('[data-mobile-current]'), label=this.querySelector<HTMLElement>('[data-nav-label]');
+   const mobile=matchMedia('(max-width:680px)');
+   if(!panel||!shell||!display||!label)return;
+   const setupShell=()=>{shell.open=!mobile.matches;};
+   setupShell(); mobile.addEventListener('change',setupShell);
+   let selected=0,last='',manual=false,raf=0,jumping=false;
+   let timers:number[]=[]; 
+   const choose=(g:number)=>{selected=g;btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===g)));linkGroups.forEach((el,j)=>el.hidden=j!==g);};
+   const showCurrent=(g:number,l?:HTMLAnchorElement)=>{
+    btns.forEach((b,j)=>b.dataset.current=String(j===g));links.forEach(a=>a.removeAttribute('aria-current'));if(l)l.setAttribute('aria-current','location');
+    const name=btns[g]?.textContent?.trim().replace(/^\d+\s*/,'')||'Основы';
+    display.textContent=l? l.textContent||name:name;label.textContent=String(g+1).padStart(2,'0')+' / '+name;
+   };
+   const update=()=>{raf=0;if(jumping)return;const top=panel.getBoundingClientRect().top+this.getBoundingClientRect().height+28;
+    const valid=links.map(a=>({a,el:document.getElementById(a.dataset.target||'')})).filter(x=>x.el).sort((a,b)=>a.el!.getBoundingClientRect().top-b.el!.getBoundingClientRect().top);
+    const atBottom=panel.scrollHeight-panel.clientHeight-panel.scrollTop<4;
+    const active=(atBottom?valid.at(-1):valid.filter(x=>x.el!.getBoundingClientRect().top<=top).at(-1))?.a;
+    const key=active?.dataset.target||'';
+    const group=active?Number(active.dataset.g):0;
+    if(key!==last){last=key;showCurrent(group,active)}if(!manual&&selected!==group)choose(group);
+   };
+   const schedule=()=>{if(!raf)raf=requestAnimationFrame(update)};
+   const cancelJump=()=>{timers.forEach(clearTimeout);timers=[];jumping=false;};
+   const resumeTracking=()=>{cancelJump();manual=false;schedule();};
+   btns.forEach((b,i)=>{const activate=()=>{cancelJump();manual=true;choose(i);};b.addEventListener('click',activate);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:-1)+btns.length)%btns.length;btns[next].focus();}});});
+   links.forEach(a=>a.addEventListener('click',e=>{const el=document.getElementById(a.dataset.target||'');if(!el)return;e.preventDefault();if(mobile.matches)shell.open=false;const g=Number(a.dataset.g);manual=false;choose(g);showCurrent(g,a);last=a.dataset.target||'';cancelJump();jumping=true;const settle=()=>{const delta=el.getBoundingClientRect().top-panel.getBoundingClientRect().top-this.getBoundingClientRect().height-18;if(Math.abs(delta)>2)panel.scrollTo({top:panel.scrollTop+delta,behavior:'instant'});};settle();timers=[120,400,900].map(ms=>window.setTimeout(settle,ms));timers.push(window.setTimeout(()=>{jumping=false;schedule();},1100));history.replaceState(null,'','#'+encodeURIComponent(el.id));}));
+   panel.addEventListener('scroll',schedule,{passive:true});panel.addEventListener('wheel',resumeTracking,{passive:true});panel.addEventListener('touchstart',resumeTracking,{passive:true});addEventListener('resize',schedule);schedule();
+   this.onCleanup=()=>{panel.removeEventListener('scroll',schedule);panel.removeEventListener('wheel',resumeTracking);panel.removeEventListener('touchstart',resumeTracking);cancelJump();removeEventListener('resize',schedule);mobile.removeEventListener('change',setupShell);if(raf)cancelAnimationFrame(raf)};
+  }
+  disconnectedCallback(){this.onCleanup?.();this.onCleanup=undefined;}
+ }
+ if(!customElements.get('ds-case-navigation'))customElements.define('ds-case-navigation',DSCaseNavigation);
+</script>

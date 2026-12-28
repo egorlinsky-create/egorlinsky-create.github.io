@@ -1,0 +1,80 @@
+---
+import { withBase } from '@/lib/utils';
+const maps=[
+ {id:'overview',tab:'Общий путь',kind:'XMP · исходный процесс',title:'Сначала — увидеть весь процесс',desc:'На одной карте связал действия водителя, менеджера и системы. При обсуждении полной концепции решили запустить ограниченный MVP для уже работающих водителей.',image:'taxi-xmp-overview.webp',w:2400,h:495,focus:['Водитель — от регистрации к выходу на линию','Менеджер — проверка и продолжение процесса','Система — обработка данных и смена состояния']},
+ {id:'registration',tab:'Регистрация',kind:'XMP · подробный фрагмент',title:'Документы без поездок в парк',desc:'Регистрация через чат разбита на шаги. Ошибка распознавания не отправляет водителя в начало, а возвращает к необходимому документу.',image:'taxi-xmp-registration-detail.webp',w:2400,h:1617,focus:['Загрузка документов','Распознавание и повторная съёмка','Проверка менеджером']},
+ {id:'tariff',tab:'Тариф и бронь',kind:'XMP · реконструкция концепции',title:'До брони водитель должен понять условия',desc:'Эта карта нужна была для согласования тарифа и порядка оформления до MVP. Здесь показана обезличенная реконструкция исходных двух дорожек; суммы и партнёрские условия исключены.',image:null,w:0,h:0,focus:['Доступность тарифа зависит от статуса и документов','Стоимость пересчитывается при выборе графика и опций','После оплаты — номер брони и инструкция получения']},
+ {id:'epl',tab:'ЭПЛ',kind:'Схема выпуска',title:'Один путевой лист, три участника',desc:'Водитель запрашивает документ, система обрабатывает данные, сотрудник видит этап и причину остановки. Именно этот сценарий стал первым релизом.',image:'taxi-epl-workflow.webp',w:1800,h:1600,focus:['Запрос и ввод пробега','Обработка выпуска','Активный ЭПЛ и завершение смены']},
+ {id:'rent',tab:'Договор аренды',kind:'Схема оформления',title:'От проверки к подписи по SMS',desc:'Сотрудник готовит договор, водитель подписывает его в приложении. Общая история позволяет увидеть незавершённое действие.',image:'taxi-rental-flow.webp',w:2000,h:1700,focus:['Документы и условия','Проверка и подготовка договора','Подпись и активный договор']},
+ {id:'vehicle',tab:'Автомобиль',kind:'Статусная модель ТС',title:'Статус говорит, что делать дальше',desc:'Отдельная модель автомобиля связывает состояние, причину и возможный возврат в готовность. Это не ещё один экран, а правило проектирования.',image:'taxi-vehicle-status-model.webp',w:1668,h:2048,focus:['Состояние ТС','Причина перехода','Возврат в готовность']}
+];
+---
+<taxi-process-map class="not-prose" id="taxi-process-maps">
+ <div class="map-header"><div><p class="map-label">Исследование / карты опыта</p><h2>Шесть схем. Один продукт.</h2></div><p>Оригинальные карты процесса, схемы выпуска и статусные модели из проектных материалов. Выберите процесс, чтобы изучить исходник.</p></div>
+ <div role="tablist" aria-label="Карты проектных процессов" class="map-tabs">
+ {maps.map((m,i)=><button type="button" role="tab" id={'map-tab-'+m.id} aria-controls={'map-panel-'+m.id} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1}>{m.tab}</button>)}
+ </div>
+ {maps.map((m,i)=><section role="tabpanel" tabindex="0" aria-labelledby={'map-tab-'+m.id} id={'map-panel-'+m.id} hidden={i!==0}>
+   <div class="map-copy"><div><p class="map-label">{m.kind}</p><h3>{m.title}</h3><p>{m.desc}</p></div><ul>{m.focus.map((f,j)=><li><b>{String(j+1).padStart(2,'0')}</b>{f}</li>)}</ul></div>
+   {m.image ? <div class="map-stage"><a href={withBase('/images/taxi-epl/'+m.image)} target="_blank" rel="noopener" aria-label={'Открыть исходник крупно: '+m.tab}><img src={withBase('/images/taxi-epl/'+m.image)} width={m.w} height={m.h} alt={m.title+' — '+m.kind} loading="lazy" decoding="async" /></a></div> :
+   <div class="map-stage tariff-chart" aria-label="Обезличенные дорожки водителя и системы">
+     <div class="tariff-head"><span>Этап</span><strong>Водитель</strong><strong>Система</strong></div>
+     {[
+       ['Выбор','Выбрать автомобиль и тариф','Показать доступные тарифы'],
+       ['Условия','Выбрать график и опции подписки','Пересчитать стоимость'],
+       ['Оформление','Сверить итоговую сводку','Перенести выбранные параметры'],
+       ['Оплата','Оплатить бронь','Подтвердить оплату'],
+       ['Получение','Открыть номер брони и инструкцию','Выдать информацию для получения']
+     ].map(([label,driver,system],j)=><div class="tariff-row"><span><b>{String(j+1).padStart(2,'0')}</b>{label}</span><div>{driver}</div><div>{system}</div></div>)}
+     <p class="tariff-branch">Развилка на выборе тарифа: нужны дополнительные документы → проверка → доступ или ожидание.</p>
+   </div>}
+   <div class="map-footer"><span>{m.image ? 'Исходник из проектных материалов · демонстрационные данные' : 'Обезличенная реконструкция исходной XMP · не реализованный MVP'}</span>{m.image && <a href={withBase('/images/taxi-epl/'+m.image)} target="_blank" rel="noopener">Открыть в полном размере ↗</a>}</div>
+ </section>)}
+ <div class="map-scope"><span>Полная концепция → прототип → обсуждение стоимости и срока</span><b>Первый MVP: выпуск ЭПЛ</b></div>
+</taxi-process-map>
+<style>
+ taxi-process-map{display:block;color:var(--c-text);scroll-margin-top:24px;}
+ .map-header{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:32px;margin-bottom:24px}
+ .map-header h2{color:inherit;font-weight:650;font-size:clamp(28px,4vw,48px);letter-spacing:-.043em;line-height:1.08;margin:0;}
+ .map-label{color:var(--c-muted);font:500 12px/1.5 var(--font-mono);margin:0 0 10px;}
+ .map-header>p,.map-copy p:not(.map-label){font-size:16px;line-height:1.6;margin:0;color:var(--c-muted);}
+ .map-tabs{display:flex;flex-wrap:wrap;gap:4px;padding-block:9px;border-block:1px solid var(--c-line);margin-bottom:20px}
+ .map-tabs button{font-weight:550;font-size:14px;min-height:44px;padding:8px 14px;border:0;border-radius:8px;color:var(--c-muted);background:transparent;cursor:pointer}
+ .map-tabs button[aria-selected="true"]{color:var(--c-bg);background:var(--c-text)}
+ .map-tabs button:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+ section[hidden]{display:none}
+ .map-copy{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;padding:20px 0 24px}
+ .map-copy h3{font-weight:650;letter-spacing:-.025em;font-size:clamp(21px,2.4vw,30px);line-height:1.24;margin:0 0 12px;color:inherit}
+ .map-copy ul{list-style:none;padding:0;margin:0;display:grid;align-content:center;gap:9px}
+ .map-copy li{display:flex;gap:12px;line-height:1.35;align-items:baseline;font-size:14px}
+ .map-copy li b{font:500 12px var(--font-mono);color:var(--c-muted);}
+ .map-stage{background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:16px;padding:clamp(12px,2vw,24px);overflow:hidden;}
+ .map-stage a{display:block;}
+ .map-stage img{width:100%;height:auto;max-height:680px;object-fit:contain;display:block;margin:auto;}
+ .tariff-chart{display:grid;gap:7px;}
+ .tariff-head,.tariff-row{display:grid;grid-template-columns:minmax(85px,.65fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px;font-size:13px;align-items:stretch}
+ .tariff-head{color:var(--c-muted);font-size:12px;padding:0 10px 6px;}
+ .tariff-row>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px;color:var(--c-muted);}
+ .tariff-row>span b{font:500 11px var(--font-mono);}
+ .tariff-row>div{padding:14px 12px;border:1px solid var(--c-line);background:var(--c-surface);border-radius:8px;line-height:1.35;display:flex;align-items:center;}
+ .tariff-row>div:last-child{border-style:dashed;}
+ .tariff-branch{font-size:13px;color:var(--c-muted);padding:12px 10px;margin:0;}
+ .map-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:12px;color:var(--c-muted)}
+ .map-footer a{color:var(--c-text);text-decoration:underline;text-underline-offset:3px;}
+ .map-scope{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;font-size:14px;padding-block:18px;border-block:1px solid var(--c-line)}
+ .map-scope span{color:var(--c-muted);}
+ .map-scope b{font-size:16px;letter-spacing:-.015em}
+ @media(max-width:680px){.map-header,.map-copy,.map-scope{grid-template-columns:1fr;gap:12px}.map-tabs button{padding-inline:10px;font-size:13px}.map-stage{padding:10px}.tariff-head,.tariff-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.tariff-head>span{display:none}.tariff-row>span{grid-column:1/-1;flex-direction:row;justify-content:flex-start;padding:10px 0 0}.tariff-row>div{padding:8px;overflow-wrap:anywhere}.map-copy{padding-top:8px}}
+ @media(prefers-reduced-motion:no-preference){section:not([hidden]) .map-stage{animation:map-in .32s ease-out both}@keyframes map-in{from{opacity:.55;transform:translateY(4px)}}}
+</style>
+<script>
+ class TaxiProcessMap extends HTMLElement{
+  connectedCallback(){
+   if(this.dataset.ready)return;this.dataset.ready='true';
+   const tabs=[...this.querySelectorAll<HTMLButtonElement>('[role="tab"]')],panels=[...this.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+   function activate(i:number,focus=false){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});panels.forEach((p,j)=>p.hidden=j!==i);if(focus)tabs[i]?.focus()}
+   tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{let j:number|undefined;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j!==undefined){e.preventDefault();activate(j,true)}})});
+  }
+ }
+ if(!customElements.get('taxi-process-map'))customElements.define('taxi-process-map',TaxiProcessMap)
+</script>

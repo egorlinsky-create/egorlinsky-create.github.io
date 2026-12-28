@@ -8,13 +8,13 @@ const palette=[['Primary/50','#E7E8F9'],['Primary/400','#4B50D8'],['Primary/500'
 const semantic=[['Фон страницы','#FFFFFF','#0F172A'],['Текст','#1E293B','#F1F5F9'],['Действие','#1D23CD','#4B50D8'],['Граница','#CBD5E1','#334155']];
 const spacing=[4,8,12,16,24,32,40,48];
 ---
-<section class:list={['nds-scene','not-prose','nds-'+scene]} aria-label={scene==='hero'?'Дизайн-система в цифрах':scene==='foundations'?'Основы дизайн-системы':scene==='atomic'?'Атомарная архитектура':scene==='components'?'Компоненты и организмы':'Таблицы и графики'}>
+<section id={scene==='foundations'?'ds-foundations':scene==='components'?'ds-components':undefined} class:list={['nds-scene','not-prose','nds-'+scene]} aria-label={scene==='hero'?'Дизайн-система в цифрах':scene==='foundations'?'Основы дизайн-системы':scene==='atomic'?'Атомарная архитектура':scene==='components'?'Компоненты и организмы':'Таблицы и графики'}>
 {scene==='hero' && <>
   <div class="nds-hero-top">
     <div class="nds-hero-copy">
       <span class="nds-kicker">Нескучные финансы · ERP</span>
-      <h2>Одна система.<br/>Десятки разделов.</h2>
-      <p>Переход от UI-kit к библиотеке с переменными, вложенными компонентами, шаблонами и правилами сборки.</p>
+      <h2>От значения<br/>до реестра.</h2>
+      <p>Архитектура ERP: переменные, вложенные компоненты, таблицы и проверяемые контракты с фронтендом.</p>
       <div class="nds-tools"><span>Figma</span><span>Variables</span><span>React / Storybook</span></div>
     </div>
     <div class="nds-hero-art">
@@ -74,9 +74,9 @@ const spacing=[4,8,12,16,24,32,40,48];
   <div class="nds-ladder">
     <div class="nds-step nds-step-a"><div><span class="nds-index">01</span><h3>Глобальные атомы</h3><p>Label, Description, Icon, Slot. Маленькие независимые части.</p></div><div class="nds-step-visual nds-mini-pair"><img src={shot('label')} alt="Атом Label из Figma" loading="lazy"/><img src={shot('description')} alt="Варианты атома Description" loading="lazy"/></div></div>
     <div class="nds-step nds-step-b"><div><span class="nds-index">02</span><h3>Компоненты</h3><p>Input объединяет Label, .Field и Description. Внутренний .Field управляет состоянием.</p></div><div class="nds-step-visual"><a href={url('ds-v3-anatomy-proof.webp')} target="_blank" rel="noopener"><img src={url('ds-v3-anatomy-proof.webp')} alt="Анатомия поля Input и состояния" loading="lazy"/></a></div></div>
-    <div class="nds-step nds-step-c"><div><span class="nds-index">03</span><h3>Организмы</h3><p>Календарь, Drawer, таблица. Связанные компоненты с собственной логикой.</p></div><div class="nds-step-visual"><a href={shot('calendar')} target="_blank" rel="noopener"><img src={shot('calendar')} alt="Четыре варианта календаря: дата, время, месяц и год" loading="lazy"/></a></div></div>
-    <div class="nds-step nds-step-d"><div><span class="nds-index">04</span><h3>Шаблоны</h3><p>Повторяемый каркас приложения, навигация, зона содержимого и слоты.</p></div><div class="nds-step-visual"><a href={shot('layout')} target="_blank" rel="noopener"><img src={shot('layout')} alt="Шаблон Layout: навигация и пустой слот содержимого" loading="lazy"/></a></div></div>
-    <div class="nds-step nds-step-e"><div><span class="nds-index">05</span><h3>Страницы</h3><p>Конкретный продуктовый сценарий и реальные состояния. Например, выбор периода в журнале встреч.</p><a href={withBase('/cases/nf-ux-tests')} class="nds-source-link">Как это проверялось ↗</a></div><div class="nds-step-visual"><a href={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} target="_blank" rel="noopener"><img src={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} alt="Обезличенный выбор периода в проверенном прототипе встреч и задач" loading="lazy"/></a></div></div>
+    <div id="ds-organisms" class="nds-step nds-step-c"><div><span class="nds-index">03</span><h3>Организмы</h3><p>Календарь, Drawer, таблица. Связанные компоненты с собственной логикой.</p></div><div class="nds-step-visual"><a href={shot('calendar')} target="_blank" rel="noopener"><img src={shot('calendar')} alt="Четыре варианта календаря: дата, время, месяц и год" loading="lazy"/></a></div></div>
+    <div id="ds-templates" class="nds-step nds-step-d"><div><span class="nds-index">04</span><h3>Шаблоны</h3><p>Повторяемый каркас приложения, навигация, зона содержимого и слоты.</p></div><div class="nds-step-visual"><a href={shot('layout')} target="_blank" rel="noopener"><img src={shot('layout')} alt="Шаблон Layout: навигация и пустой слот содержимого" loading="lazy"/></a></div></div>
+    <div id="ds-pages" class="nds-step nds-step-e"><div><span class="nds-index">05</span><h3>Страницы</h3><p>Конкретный продуктовый сценарий и реальные состояния. Например, выбор периода в журнале встреч.</p><a href={withBase('/cases/nf-ux-tests')} class="nds-source-link">Как это проверялось ↗</a></div><div class="nds-step-visual"><a href={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} target="_blank" rel="noopener"><img src={withBase('/images/nf-ux-tests/nf-period-crop.jpg')} alt="Обезличенный выбор периода в проверенном прототипе встреч и задач" loading="lazy"/></a></div></div>
   </div>
   <p class="nds-note">Примеры разных уровней из библиотечного файла и обезличенного прототипа. Токены Foundation задают свойства на каждом уровне, а не являются отдельной группой экранов.</p>
 </>}
@@ -117,11 +117,11 @@ const spacing=[4,8,12,16,24,32,40,48];
 .nds-tools span{background:white;border:1px solid #d6dbea;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap;}
 .nds-hero-art{position:relative;min-height:290px;isolation:isolate;display:grid;align-content:center;justify-items:end}
 .nds-hero-art:before{content:'';position:absolute;inset:5% -5% -7% 3%;background:radial-gradient(ellipse closest-side at center,#fff9,transparent);z-index:-1;}
-.nds-art-main{width:90%;display:block;position:relative;background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 12px 30px #22244c24;padding:10px;transform:rotate(-4deg);margin-right:8%;}
+.nds-art-main{width:90%;display:block;position:relative;background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 6px 20px #22244c12;padding:10px;margin-right:8%;}
 .nds-art-main img{width:100%;height:auto;object-fit:contain;display:block;}
-.nds-art-card{position:relative;display:block;width:60%;background:white;padding:13px;border-radius:13px;box-shadow:0 12px 36px #272a5926;margin-top:0;transform:rotate(3deg)}
+.nds-art-card{position:relative;display:block;width:60%;background:white;padding:13px;border-radius:13px;box-shadow:0 6px 20px #272a5912;margin-top:0;transform:none}
 .nds-art-card img{width:100%;height:auto;display:block}
-.nds-art-palette{position:absolute;bottom:2%;left:0;padding:7px;background:white;border-radius:9px;display:flex;box-shadow:0 6px 20px #272a591c;transform:rotate(-5deg);gap:3px}
+.nds-art-palette{position:absolute;bottom:2%;left:0;padding:7px;background:white;border-radius:9px;display:flex;box-shadow:none;transform:none;gap:3px}
 .nds-art-palette i{width:28px;height:28px;border-radius:5px;display:block;}
 .nds-metrics{display:grid;grid-template-columns:1.1fr 1fr .75fr;background:#fff;margin:0 12px;padding:24px clamp(18px,3vw,30px);gap:24px;border-radius:18px}
 .nds-metrics div{min-width:0}
