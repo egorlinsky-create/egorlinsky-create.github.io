@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import StatusChip from './StatusChip.astro';
 import EditorialCaseScene from './EditorialCaseScene.astro';
+import DSCaseNavigation from './case/DSCaseNavigation.astro';
 import { withBase } from '@/lib/utils';
 import { site } from '@/site';
 
@@ -55,7 +56,7 @@ const openingCaptions: Record<string,string> = { 'erp-meetings':'Схема ре
           <p class="text-sm text-muted">{product}</p>
         </header>
         {newOpening && <figure class="case-editorial-opening"><EditorialCaseScene slug={entry.id} cover={entry.data.cover} eager={true}/><figcaption>{openingCaptions[entry.id]}</figcaption></figure>}
-        {chapters.length > 0 && <details class="case-chapters no-print"><summary><span>В этом кейсе</span><small>{chapters.length} разделов</small></summary><ol>{chapters.map((h,i)=><li><a href={'#'+h.slug}><span>{String(i+1).padStart(2,'0')}</span>{h.text}</a></li>)}</ol></details>}
+        {entry.id === 'noboring-ds' ? <DSCaseNavigation headings={headings} /> : chapters.length > 0 && <details class="case-chapters no-print"><summary><span>В этом кейсе</span><small>{chapters.length} разделов</small></summary><ol>{chapters.map((h,i)=><li><a href={'#'+h.slug}><span>{String(i+1).padStart(2,'0')}</span>{h.text}</a></li>)}</ol></details>}
         <div class="prose-case editorial-case-prose">
           <slot />
         </div>
