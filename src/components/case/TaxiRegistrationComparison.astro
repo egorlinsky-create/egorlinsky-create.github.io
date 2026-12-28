@@ -32,8 +32,8 @@ const screens = {
 .registration-test-label{font:500 12px/1.5 var(--font-mono);color:var(--c-muted);min-width:100px;padding-top:5px}
 .registration-evidence strong{font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.03em}
 .registration-evidence p{font-size:15px;line-height:1.5;color:var(--c-muted);margin:7px 0 0}
-.registration-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:stretch}
-.registration-grid section{border:1px solid var(--c-line);border-radius:16px;background:var(--c-surface-2);padding:clamp(12px,2vw,24px);min-width:0;display:flex;flex-direction:column;}
+.registration-grid{--registration-padding:clamp(12px,2vw,24px);display:grid;grid-template-columns:minmax(0,calc((100% + var(--registration-padding) + var(--registration-padding) - 22px)/3)) minmax(0,1fr);gap:12px;align-items:stretch}
+.registration-grid section{border:1px solid var(--c-line);border-radius:16px;background:var(--c-surface-2);padding:var(--registration-padding);min-width:0;display:flex;flex-direction:column;}
 .registration-grid .registration-after{background:var(--c-surface);border-color:var(--c-line)}
 .registration-grid header{margin:0 0 22px;min-height:110px}
 .registration-grid header span{font:600 12px/1.5 var(--font-mono);color:var(--c-muted);display:block;margin:0 0 12px}
