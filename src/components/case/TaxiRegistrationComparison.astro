@@ -1,0 +1,48 @@
+---
+import { withBase } from '@/lib/utils';
+const screens = {
+  before: {src:'/images/taxi-epl/taxi-registration-chatbot.webp',alt:'Ранняя регистрация: единый чат, сообщения от поддержки и поле ввода'},
+  registration: {src:'/images/taxi-epl/registration-document-tab.png',alt:'Актуальная вкладка Регистрация: помощник запрашивает документ'},
+  support: {src:'/images/taxi-epl/registration-support-tab.png',alt:'Актуальная вкладка Поддержка: отдельный разговор с менеджером'}
+};
+---
+<figure class="registration-compare not-prose" id="registration-before-after" aria-label="Регистрация: было и стало">
+  <div class="registration-evidence">
+    <span class="registration-test-label">Первые тесты</span>
+    <div><strong>10 водителей</strong><p>Проблема: после вопроса менеджеру непонятно, как вернуться к оформлению.</p></div>
+  </div>
+  <div class="registration-grid">
+    <section class="registration-before" aria-label="Было: единый чат">
+      <header><span>Было</span><h4>Один чат</h4><p>Регистрация и помощь в одной переписке.</p></header>
+      <figure><img src={withBase(screens.before.src)} alt={screens.before.alt} width="375" height="812" loading="eager" decoding="async" /><figcaption>Единая переписка</figcaption></figure>
+    </section>
+    <section class="registration-after" aria-label="Стало: две вкладки">
+      <header><span>Стало</span><h4>Две независимые вкладки</h4><p>Документы — отдельно. Вопросы менеджеру — отдельно.</p></header>
+      <div class="registration-phones">
+        <figure><img src={withBase(screens.registration.src)} alt={screens.registration.alt} width="375" height="812" loading="eager" decoding="async" /><figcaption>Регистрация</figcaption></figure>
+        <figure><img src={withBase(screens.support.src)} alt={screens.support.alt} width="375" height="812" loading="eager" decoding="async" /><figcaption>Поддержка</figcaption></figure>
+      </div>
+    </section>
+  </div>
+  <figcaption class="registration-source">Оригинальные макеты: ранний сценарий и актуальная версия. Демонстрационные данные.</figcaption>
+</figure>
+<style>
+.registration-compare{margin-block:24px;color:var(--c-text);scroll-margin-top:24px;}
+.registration-evidence{display:flex;align-items:flex-start;gap:24px;padding:0 0 20px;border-bottom:1px solid var(--c-line);margin-bottom:20px}
+.registration-test-label{font:500 12px/1.5 var(--font-mono);color:var(--c-muted);min-width:100px;padding-top:5px}
+.registration-evidence strong{font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.03em}
+.registration-evidence p{font-size:15px;line-height:1.5;color:var(--c-muted);margin:7px 0 0}
+.registration-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:stretch}
+.registration-grid section{border:1px solid var(--c-line);border-radius:16px;background:var(--c-surface-2);padding:clamp(12px,2vw,24px);min-width:0;display:flex;flex-direction:column;}
+.registration-grid .registration-after{background:var(--c-surface);border-color:var(--c-line)}
+.registration-grid header{margin:0 0 22px;min-height:110px}
+.registration-grid header span{font:600 12px/1.5 var(--font-mono);color:var(--c-muted);display:block;margin:0 0 12px}
+.registration-grid h4{font-size:clamp(18px,2.1vw,25px);letter-spacing:-.025em;line-height:1.2;font-weight:650;margin:0 0 7px}
+.registration-grid header p{font-size:14px;line-height:1.45;color:var(--c-muted);margin:0}
+.registration-grid figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;}
+.registration-grid img{display:block;width:min(100%, 300px);height:auto;object-fit:contain;background:white;border-radius:12px;border:1px solid var(--c-line)}
+.registration-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.registration-grid figure figcaption{font-size:13px;font-weight:550;line-height:1.4;margin-top:12px;text-align:center;color:var(--c-text)}
+.registration-source{font-size:13px;line-height:1.5;color:var(--c-muted);margin:12px 0 0}
+@media(max-width:680px){.registration-grid{grid-template-columns:1fr;gap:12px}.registration-grid section{padding:16px}.registration-grid header{min-height:0;margin-bottom:16px}.registration-evidence{display:grid;gap:8px}.registration-phones{grid-template-columns:1fr;gap:24px}.registration-grid img{width:min(100%,300px)}}
+</style>
