@@ -23,6 +23,7 @@ import Video from '@/components/case/Video.astro';
 import EplDriverStates from '@/prototypes/EplDriverStates';
 import TaxiStoryBanner from '@/components/case/TaxiStoryBanner.astro';
 import TaxiScenarioGallery from '@/components/case/TaxiScenarioGallery.astro';
+import TaxiProcessMap from '@/components/case/TaxiProcessMap.astro';
 
 <TaxiStoryBanner />
 
@@ -43,23 +44,11 @@ import TaxiScenarioGallery from '@/components/case/TaxiScenarioGallery.astro';
 
 **Инструменты.** Figma Design — макеты и общий UI-kit; Figma Make — первый интерактивный прототип; GPT — прототипы и сборка макетов; Perplexity — внешний поиск и бенчмаркинг.
 
-<TaxiScenarioGallery />
-
 ## Начал с процесса, а не с экранов
 
 До макетов я построил карты процесса опыта (XMP) с тремя линиями: водитель, менеджер, система — от регистрации до выхода на линию. Затем провёл интервью с менеджерами и стейкхолдерами и собрал статусные модели. Из них вышло правило для всех интерфейсов: **у каждого состояния есть причина, ответственный и условие, которое позволит продолжить процесс.**
 
-<Figure src="/images/taxi-epl/taxi-xmp-overview.webp" zoom={true} caption="**Карта процесса опыта:** исходный широкий сценарий по трём дорожкам. Первый релиз сузили до ЭПЛ для уже работающих водителей." />
-
-<details>
-<summary>Детали регистрации и статусная модель</summary>
-
-<Figures>
-  <Figure src="/images/taxi-epl/taxi-xmp-registration-detail.webp" caption="**Фрагмент XMP:** загрузка документов, распознавание, повторная съёмка, проверка менеджером" />
-  <Figure src="/images/taxi-epl/taxi-vehicle-status-model.webp" caption="**Статусная модель ТС** по итогам интервью: состояния, причины, возвраты в готовность" />
-</Figures>
-
-</details>
+<TaxiProcessMap />
 
 | Основание | Решение в продукте |
 |---|---|
@@ -110,6 +99,8 @@ import TaxiScenarioGallery from '@/components/case/TaxiScenarioGallery.astro';
 <Figure src="/images/taxi-epl/epl-presentation.webp" caption="**Предъявление на линии:** из активного ЭПЛ — QR, срок действия и результаты осмотров для инспектора" />
 
 <Video src="/images/taxi-epl/epl-qr-animation.mp4" fit="phone" caption="**Предъявление QR:** анимация из прототипа Figma" />
+
+<TaxiScenarioGallery />
 
 ## Договор аренды: от ручного оформления — к подписи по SMS
 
@@ -196,7 +187,17 @@ import TaxiScenarioGallery from '@/components/case/TaxiScenarioGallery.astro';
 
 В файле разделены приложение, админ-панель, UX-артефакты (ИА, WireFlow, XMP) и UI-kit. У каждого раздела есть номер версии, поэтому разработчик и тестировщик сразу видят, какая версия актуальна, а история решений остаётся в архиве. Ту же систему я использую в «Нескучных финансах»: там файлы ещё и разделены по годам.
 
-## Результат
+## Результат: меньше ожидания, больше контроля
+
+<Callout label="Результаты конкретных сценариев — по данным автора">
+  **18–20 ч → до 1 ч** — от обращения до получения автомобиля, включая оформление документов. Наблюдения: 10 водителей и 5 менеджеров.
+
+  **10–15 мин → 1–1,5 мин** — передача пробега до начала выписки ЭПЛ, после доработки фото и обработки ошибок. Выпуск самого документа зависит от стороннего сервиса.
+
+  **7–8 мин** — новая длительность оплаты штрафов менеджером (ранее 10–15 мин; опрошены 5 менеджеров).
+
+  **3 000 водителей** — одновременно работали с приложением по данным автора; это не MAU и не число скачиваний.
+</Callout>
 
 | Направление | Статус |
 |---|---|
